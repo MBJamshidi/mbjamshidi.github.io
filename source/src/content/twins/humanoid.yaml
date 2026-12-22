@@ -1,0 +1,37 @@
+title: Humanoid robot
+field: robots
+order: 10
+status: concept
+width: w5
+methods:
+- hinn
+- pai
+papers: []
+lead: Balance is a prediction. The twin plans the next step, and a person teaches the reach.
+observes:
+- A twin like this would read the force under each foot, the joint angles and the tilt of the body.
+physics:
+- text: Walking can be approximated as an upside-down pendulum that is always starting to fall.
+- eq: \ddot{x}=\frac{g}{z_c}\,(x-p)
+- text: Here x is the centre of mass, z its height and p the point the foot pushes on.
+infers:
+- The twin would predict where the body is heading and choose the next footstep early enough to catch it. A person would show the arm how to reach, and the model would learn how far to trust that lesson.
+limits:
+- This is a concept. No paper listed on this site covers a humanoid robot.
+- The robot is an invented design and not a real product.
+art: humanoid
+alt: A white humanoid robot in mid-step on force plates. Dashed cyan lines mark its centre of mass, its support area and its next footstep. A violet path shows a movement taught by a person.
+card: Balance is a prediction. The twin plans the next step, and a person teaches the reach.
+pins:
+- text: Taught reach
+  x: 22
+  y: 24
+  kind: x
+- text: Next step
+  x: 78
+  y: 80
+  kind: t
+- text: Force plates
+  x: 21
+  y: 92
+  kind: m

@@ -1,0 +1,38 @@
+title: Electric drives
+field: robots
+order: 9
+status: published
+width: w7
+live: motor
+methods:
+- iiot
+- pai
+papers:
+- doi: 10.3390/s23042006
+  label: Sensors
+- doi: 10.3390/electronics12092016
+  label: Electric vehicles, Electronics
+lead: A motor’s speed, recovered without a speed sensor.
+observes:
+- The voltages and currents that already pass through the inverter.
+physics:
+- text: An extended Kalman filter predicts the motor’s state from a model, then corrects the prediction with each new reading.
+- eq: \hat{x}_k=\hat{x}_k^{-}+K_k\left(z_k-h(\hat{x}_k^{-})\right)
+infers:
+- The Sensors paper estimates the hidden states of an induction motor drive, including its speed. It models the inverter’s dead time and voltage drops, which simpler observers leave out.
+- The simulations were compared with measurements from a real 4 kW three-phase motor.
+limits:
+- The live scene runs a small Kalman filter on an invented, noisy speed signal. It is not the paper’s filter and it shows no measured data.
+- The Electronics paper is a separate twin, of the electronic differential in an unmanned electric vehicle.
+art: motor
+alt: An induction motor cut open to show the copper windings, the amber rotor bars, bearings and fan. A dashed cyan arc marks its estimated speed.
+card: A Kalman filter recovers a motor’s speed without a speed sensor. The paper compares it with data from a real 4 kW motor.
+pins:
+- text: Estimated speed
+  x: 17
+  y: 38
+  kind: t
+- text: Current and vibration
+  x: 68
+  y: 85
+  kind: m

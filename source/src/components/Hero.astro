@@ -1,0 +1,41 @@
+---
+import Art from './Art.astro';
+import Key from './Key.astro';
+import map from '../data/hero-map.json';
+import { NAME } from '../lib/site';
+const alt =
+  'One landscape of land and water. In front, a human heart with its great vessels and coronary arteries; a glowing cyan mesh lifts off the left ventricle, and an amber ECG-style trace runs along the ground. Beside it a suspension bridge changes halfway across from amber steel with sensors into a cyan structural mesh. Behind them stand a brain with electrodes, a smart grid, an offshore platform and a robot arm. Above, off centre, floats a large glass model with a neural network inside. Solid amber lines carry measurements to it, dashed cyan lines carry predictions back, and an open violet band stands for human expertise.';
+const pins = map.pins as [string, number, number, string][];
+const at = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+---
+
+<section class="hx">
+  <div class="hw">
+    <div class="copy">
+      <h1>{NAME}</h1>
+      <p class="lead">I build digital twins that combine physics, data and human expertise to support better decisions.</p>
+      <p class="role">Interdisciplinary digital-twin researcher</p>
+      <div class="acts"><a class="btn pri" href="#twins">Explore the twins</a><a class="btn" href="#publications">Read the papers</a></div>
+    </div>
+    <div class="ecow">
+      <div class="eco" id="eco">
+        <Art name="hero" alt={alt} eager sizes="(max-width:899px) 100vw, 900px" />
+        <svg viewBox="0 0 100 65" aria-hidden="true">
+          {map.paths.map((d, i) => <circle r=".42" class={`pu ${i % 2 ? 't' : 'm'}`} style={`offset-path:path('${d}');animation-delay:-${((i * 0.83) % 4).toFixed(2)}s`} />)}
+        </svg>
+        {pins.map(([text, x, y, to]) => <a class="pin go" style={at([x, y])} href={'#' + to}>{text}</a>)}
+        <span class="pin core" style={at(map.core)}>Physics AI</span>
+        <span class="pin hrt" style={at(map.heart)}>Heart, concept only</span>
+        <button class="motion" data-motion="eco" data-name="signal animation"><span></span></button>
+      </div>
+      <nav class="ecol" aria-label="Systems in the picture">
+        {pins.map(([text, , , to]) => <a class="chip" href={'#' + to}>{text}</a>)}
+        <span class="ecn">Heart, concept only</span>
+      </nav>
+    </div>
+  </div>
+  <div class="under">
+    <Key />
+    <p>Conceptual illustration, not measured data. The heart is a concept, with no paper behind it. For the other systems, the sections below say what is published and what is still an idea.</p>
+  </div>
+</section>

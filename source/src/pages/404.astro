@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAME } from '../lib/site';
+---
+
+<Base title={`Page not found | ${NAME}`} description="There is no page at this address." path="/404.html" noindex>
+  <section class="lost">
+    <div class="wrap">
+      <svg viewBox="0 0 1200 220" aria-hidden="true">
+        <path class="am" d="M0 110H150q18-70 36 0t36 0 36 0 36 0 36 0H470l22-88 26 168 22-112 14 32H640"></path>
+        <path class="cy" d="M640 110H760q18-60 36 0t36 0 36 0H980"></path>
+        <circle class="pt" cx="640" cy="110" r="9"></circle>
+      </svg>
+      <h1>Signal lost</h1>
+      <p class="lead">There is no page at this address. It may have moved, or the link may have a typing error.</p>
+      <div class="acts"><a class="btn pri" href="/">Home</a><a class="btn" href="/twins/">Twins</a><a class="btn" href="/publications/">Publications</a></div>
+    </div>
+  </section>
+</Base>

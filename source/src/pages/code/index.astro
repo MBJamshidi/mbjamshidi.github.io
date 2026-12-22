@@ -1,0 +1,67 @@
+---
+import { readFileSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import { parse } from 'yaml';
+import Base from '../../layouts/Base.astro';
+import PaperLink from '../../components/PaperLink.astro';
+import { crumbs } from '../../lib/schema';
+import { CHECKED, ext, LINKS, NAME } from '../../lib/site';
+
+const projects = (await getCollection('projects')).map((p) => p.data).sort((a, b) => a.order - b.order);
+const teaching = parse(readFileSync('src/data/teaching.yaml', 'utf8')) as [string, string][];
+const paper = projects.filter((p) => p.kind === 'code');
+const other = projects.filter((p) => p.kind !== 'code');
+const KIND = { code: 'Research code', teaching: 'Teaching', demo: 'Software demonstration', dataset: 'Dataset' };
+const groups = [
+  { id: 'research', title: 'Code behind the papers', text: 'Each repository goes with a published paper.', list: paper },
+  { id: 'more', title: 'Teaching, demonstrations and data', text: 'These are not tied to a paper listed here.', list: other },
+];
+---
+
+<Base
+  title={`Code and data | ${NAME}`}
+  description="Public research code, demonstrations and data by Mohammad (Behdad) Jamshidi, with the licence stated in each repository."
+  path="/code/"
+  section="code"
+  image="code"
+  data={[crumbs([['Home', '/'], ['Code', '/code/']])]}
+>
+  <div class="wrap phead">
+    <h1>Code and data</h1>
+    <p class="lead">Public repositories on <a href={LINKS.github} {...ext}>GitHub</a>. Licences are as stated in each repository in {CHECKED}.</p>
+  </div>
+  <section class="plist">
+    <div class="wrap">
+      {
+        groups.map((g) => (
+          <section class="cat" aria-labelledby={`c-${g.id}`}>
+            <div class="ch"><h2 id={`c-${g.id}`}>{g.title}</h2><p>{g.text}</p></div>
+            <div class="repos">
+              {g.list.map((r) => (
+                <article class="repo">
+                  <p class="kind">{KIND[r.kind]}</p>
+                  <h3><a href={r.repo} {...ext}>{r.title}</a></h3>
+                  <p>{r.description}</p>
+                  <dl class="meta">
+                    <div><dt>Licence</dt><dd>{r.licence}</dd></div>
+                    {r.language && <div><dt>Language</dt><dd>{r.language}</dd></div>}
+                  </dl>
+                  {(r.paper || r.twin) && (
+                    <div class="links">
+                      {r.paper && <PaperLink doi={r.paper} label="Paper" />}
+                      {r.twin && <a href={`/twins/${r.twin.id}/`}>Twin page<span class="vh">: {r.title}</span></a>}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+      <section class="cat" aria-labelledby="c-python">
+        <div class="ch"><h2 id="c-python">Python for beginners</h2><p>{teaching.length} short notebooks from 2020, all under the MIT licence.</p></div>
+        <ul class="small-repos">{teaching.map(([repo, label]) => <li><a href={`${LINKS.github}/${repo}`} {...ext}>{label}</a></li>)}</ul>
+      </section>
+    </div>
+  </section>
+</Base>

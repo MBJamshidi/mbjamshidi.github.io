@@ -1,0 +1,11 @@
+title: "A Hybrid Echo State Network for Hypercomplex Pattern Recognition, Classification, and Big Data Analysis"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Fatemeh", family: "Daneshfar" }
+venue: "2022 12th International Conference on Computer and Knowledge Engineering (ICCKE)"
+year: 2022
+type: conference
+pages: "7-12"
+doi: "10.1109/iccke57176.2022.9960125"
+key: jamshidi2022hybrid
+topics: ["Computing and signals"]

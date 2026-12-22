@@ -1,0 +1,39 @@
+{
+  "name": "mbjamshidi.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal research website of Mohammad (Behdad) Jamshidi. Static, no tracking.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/bundle.mjs && astro dev",
+    "build": "node scripts/validate.mjs && node scripts/bundle.mjs && astro build && node scripts/relative.mjs",
+    "release": "node scripts/release.mjs",
+    "serve": "node tests/site/server.mjs dist 4321",
+    "check": "tsc --noEmit && astro check",
+    "test": "vitest run",
+    "test:site": "node tests/site/run.mjs",
+    "validate": "node scripts/validate.mjs",
+    "add-paper": "node scripts/add-paper.mjs",
+    "verify-metadata": "node scripts/verify-metadata.mjs",
+    "preview:files": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource/carlito": "5.3.1",
+    "@types/katex": "0.16.8",
+    "@types/node": "22.20.8",
+    "@types/three": "0.188.0",
+    "astro": "7.5.3",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "katex": "0.19.1",
+    "playwright": "1.63.0",
+    "three": "0.188.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

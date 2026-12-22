@@ -1,0 +1,46 @@
+title: Tumour and drug carrier
+field: life
+order: 1
+status: published
+width: w7
+live: tissue
+note: Research illustration. Not a medical device and not for diagnosis or treatment. It does not predict outcomes in people.
+methods:
+- pai
+papers:
+- doi: 10.1021/acsomega.6c08392
+  label: ACS Omega
+- doi: 10.3390/bioengineering10040455
+  label: Cancer twins, Bioengineering
+lead: How a targeted drug carrier spreads through a breast tumour, and how long it stays.
+observes:
+- The amount of a folate-targeted polymer carrier in tumour tissue at eight time points. The measurements come from a published study in mice.
+physics:
+- text: Mass has to balance. What the tumour holds changes only by what arrives and what leaves.
+- eq: \frac{dC_t}{dt}=k_{\text{in}}\,C_b(t)-k_{\text{out}}\,C_t
+- text: This is the general form of such a balance, shown to explain the idea. The model in the ACS Omega paper has more terms.
+infers:
+- The ACS Omega paper trains a physics-informed neural network as a differentiable twin. It rebuilds the full concentration curve between the eight readings and estimates the transport constants that nobody can measure directly.
+- The fit to the readings it saw was close (R² above 0.98). When one time point was held back and predicted, R² was 0.74, which is the fairer test.
+limits:
+- Eight time points from mice. The results say nothing about how a person would respond.
+- The picture and the live scene are illustrations. They do not run the paper’s network or show its data.
+- The 2023 paper is a separate study. It uses four classical machine-learning methods on breast cancer data.
+code:
+- label: Folate-Polymers-Twin on GitHub
+  url: https://github.com/MBJamshidi/Folate-Polymers-Twin
+  licence: MIT licence
+art: tumour
+alt: A tumour cluster beside a blood vessel. Beaded amber polymer chains with cyan folate tips dock on the blue receptors of the nearest cancer cell. Dashed cyan arcs mark the predicted spread.
+card: How folate-targeted polymers spread through breast tumours and how long they stay, estimated from eight time points in mice.
+pins:
+- text: Blood vessel
+  x: 17
+  y: 28
+- text: Predicted spread
+  x: 22
+  y: 92
+  kind: t
+- text: Folate receptors
+  x: 82
+  y: 74

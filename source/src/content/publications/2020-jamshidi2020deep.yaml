@@ -1,0 +1,12 @@
+title: "Deep Learning Techniques for Model Reference Adaptive Control and Identification of Complex Systems"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdenek", family: "Peroutka" }
+venue: "2020 19th International Conference on Mechatronics - Mechatronika (ME)"
+year: 2020
+type: conference
+pages: "1-7"
+doi: "10.1109/me49197.2020.9286698"
+key: jamshidi2020deep
+topics: ["Computing and signals"]

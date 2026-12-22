@@ -1,0 +1,38 @@
+title: Magnetic microrobots
+field: robots
+order: 7
+status: related
+width: w5
+methods:
+- pai
+- iot
+papers:
+- doi: 10.3390/info13070321
+  label: Medical microrobot twin
+lead: Coils steer screw-shaped robots that seat a tiny gear under a microscope.
+observes:
+- A twin like this would read the coil currents and the robots’ positions from the microscope image.
+physics:
+- text: A magnetic field turns a small magnet and, where the field changes from place to place, pulls it along.
+- eq: \boldsymbol{\tau}=\mathbf{m}\times\mathbf{B},\qquad \mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})
+infers:
+- The twin would predict where each robot goes next, so that the controller can correct the field in time.
+limits:
+- This scene is a concept. The related paper simulates the twin of a different device, a magnetically levitated medical microrobot with a predictive controller.
+- That paper is a design and simulation study.
+note: Research illustration. Not a medical device.
+art: microrobot
+alt: A ring of copper electromagnets around a glass chip. Two tiny screw-shaped robots carry a gear to its shaft under a microscope. Dashed cyan lines show their planned paths.
+card: Coils steer screw-shaped robots that seat a tiny gear. The related paper simulates the twin of a different device, a magnetically levitated medical microrobot.
+pins:
+- text: Coils
+  x: 12
+  y: 30
+- text: Microscope
+  x: 68
+  y: 11
+  kind: m
+- text: Planned path
+  x: 49
+  y: 85
+  kind: t

@@ -1,0 +1,14 @@
+title: "Digital Twin of a Magnetic Medical Microrobot with Stochastic Model Predictive Controller Boosted by Machine Learning in Cyber-Physical Healthcare Systems"
+authors:
+  - { given: "Hamid", family: "Keshmiri Neghab" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Hamed", family: "Keshmiri Neghab" }
+venue: "Information"
+year: 2022
+type: journal
+volume: "13"
+number: "7"
+pages: "321"
+doi: "10.3390/info13070321"
+key: keshmirineghab2022digital
+topics: ["Digital twins", "Medicine and health", "Machines and materials"]

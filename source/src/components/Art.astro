@@ -1,0 +1,31 @@
+---
+// One scene in both themes. Only the picture for the current theme is shown and downloaded.
+interface Props {
+  name: string;
+  alt: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { name, alt, eager = false, sizes = '(max-width:899px) calc(100vw - 42px), 660px' } = Astro.props;
+const hero = name === 'hero';
+const widths = hero ? [1000, 1800] : [720, 1280];
+const height = Math.round(widths[1]! * (hero ? 0.65 : 0.8125));
+const src = (t: string, w: number) => `/art/${name}-${t}-${w}.webp`;
+---
+
+{
+  ['light', 'dark'].map((t) => (
+    <img
+      class:list={['shot-i', t[0]]}
+      alt={alt}
+      src={src(t, widths[0]!)}
+      srcset={widths.map((w) => `${src(t, w)} ${w}w`).join(', ')}
+      sizes={sizes}
+      width={widths[1]}
+      height={height}
+      loading={eager && t === 'light' ? undefined : 'lazy'}
+      fetchpriority={eager && t === 'light' ? 'high' : undefined}
+      decoding="async"
+    />
+  ))
+}

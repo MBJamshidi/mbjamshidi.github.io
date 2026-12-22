@@ -1,0 +1,63 @@
+---
+import Figure3d from './Figure3d.astro';
+const label =
+  'A cutaway coaxial cable one metre long. An amber voltage pulse travels from the near sensor to the far sensor and shrinks. The twin’s prediction is a dashed cyan line on top of it.';
+---
+
+<div class="tstage" id="hero" data-near>
+  <Figure3d id="hero" poster="line" label={label} motion="cable animation" />
+  <div class="console" role="group" aria-label="Transmission line controls">
+    <div>
+      <label for="r" class="row"><span>Series loss, R′</span><output id="r-out">20 Ω/m</output></label>
+      <input type="range" id="r" class="c-m" min="0" max="40" step="1" value="20" />
+      <label for="g" class="row"><span>Shunt loss, G′</span><output id="g-out">8.0 mS/m</output></label>
+      <input type="range" id="g" class="c-m" min="0" max="16" step="0.5" value="8" />
+    </div>
+    <div>
+      <dl class="reads">
+        <div><dt>True total loss, Np/m</dt><dd id="v-true" class="bar">0.40</dd></div>
+        <div><dt>Twin’s estimate, Np/m</dt><dd id="v-est" class="bar t">0.40</dd></div>
+        <div><dt>Voltage lost on the way</dt><dd id="v-gap" class="bar g">33%</dd></div>
+      </dl>
+      <label for="time" class="row time"><span>Time</span><output id="t-out">0 ns</output></label>
+      <input type="range" id="time" min="0" max="1000" value="420" />
+    </div>
+    <div>
+      <p class="ctl" id="spl">Same total loss, three causes</p>
+      <div class="splits" role="group" aria-labelledby="spl">
+        <button class="chip" data-split="40,0" aria-pressed="false">All series</button>
+        <button class="chip" data-split="20,0.008" aria-pressed="true">Even split</button>
+        <button class="chip" data-split="0,0.016" aria-pressed="false">All shunt</button>
+      </div>
+      <p class="sm muted hint">Switch between them. The far reading hardly moves, so these readings can tell the twin how much is lost but not why.</p>
+    </div>
+  </div>
+</div>
+<div class="under">
+  <ul class="key"><li><b>Measured</b>, from the simulated cable</li><li class="t"><b>Twin</b>, predicted from the estimate</li></ul>
+  <p>Finite-difference simulation running in your browser. The losses here are far larger than in the paper so that you can see them.</p>
+</div>
+<div class="wrap"><button class="btn" id="run3d" hidden>Run the twin</button></div>
+<section class="readings">
+  <div class="wrap two">
+    <figure class="plotbox">
+      <h2>Readings at each end</h2>
+      <svg class="plot" viewBox="0 0 560 240" role="img" aria-label="Voltage over time at the near end and the far end, with the twin’s prediction for the far end">
+        <line class="gr" x1="0" x2="560" y1="20" y2="20"></line><line class="gr" x1="0" x2="560" y1="108" y2="108"></line><line class="ax" x1="0" x2="560" y1="196" y2="196"></line>
+        <text x="0" y="15">1.0 V</text><text x="0" y="103">0.5 V</text>
+        <polyline id="tr-n" class="ln-m"></polyline><polyline id="tr-f" class="ln-m wide"></polyline><polyline id="tr-p" class="ln-t"></polyline><line id="cur" y1="8" y2="196"></line>
+        <text x="248" y="60">near end</text><text x="352" y="90" text-anchor="end">far end</text><text x="0" y="232">0 ns</text><text x="560" y="232" text-anchor="end">9 ns</text>
+      </svg>
+      <figcaption>The pulse takes 5 ns to cross one metre. The gap in height between the two peaks is the loss.</figcaption>
+    </figure>
+    <figure class="plotbox">
+      <h2>The whole journey</h2>
+      <div class="mapw">
+        <canvas id="map" role="img" aria-label="Map of voltage by position and time. A bright diagonal band fades toward the far end."></canvas>
+        <div id="mapcur"></div>
+      </div>
+      <div class="axr"><span>near end, 0 m</span><span>position</span><span>far end, 1 m</span></div>
+      <figcaption>Time runs upward. The straight band means constant speed, and its fading is the loss. The line marks now.</figcaption>
+    </figure>
+  </div>
+</section>

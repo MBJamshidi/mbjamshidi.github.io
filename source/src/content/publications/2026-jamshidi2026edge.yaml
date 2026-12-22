@@ -1,0 +1,12 @@
+title: "Edge IoBNT Networks for Bioprocess Digital Twins: A Physics-Informed ML Approach"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Dinh Thai", family: "Hoang" }
+  - { given: "Diep N.", family: "Nguyen" }
+venue: "2026 IEEE Wireless Communications and Networking Conference (WCNC)"
+year: 2026
+type: conference
+pages: "1-6"
+doi: "10.1109/wcnc65185.2026.11555239"
+key: jamshidi2026edge
+topics: ["Digital twins", "Physics-informed AI", "Biology and bio-nano"]

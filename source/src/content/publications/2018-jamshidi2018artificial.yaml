@@ -1,0 +1,14 @@
+title: "Artificial Neural Networks: A Powerful Tool for Cognitive Science"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Neda", family: "Alibeigi" }
+  - { given: "Nahid", family: "Rabbani" }
+  - { given: "Bahareh", family: "Oryani" }
+  - { given: "Ali", family: "Lalbakhsh" }
+venue: "2018 IEEE 9th Annual Information Technology, Electronics and Mobile Communication Conference (IEMCON)"
+year: 2018
+type: conference
+pages: "674-679"
+doi: "10.1109/iemcon.2018.8615039"
+key: jamshidi2018artificial
+topics: ["Human-centred AI", "Computing and signals"]

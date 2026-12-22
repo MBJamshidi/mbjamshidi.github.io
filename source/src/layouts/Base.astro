@@ -1,0 +1,66 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { asset } from '../lib/assets';
+import { NAME, SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Root-absolute address of this page. */
+  path: string;
+  /** Header entry to mark as current. */
+  section?: 'twins' | 'publications' | 'code' | 'about';
+  /** Share picture in public/og, without the extension. */
+  image?: string;
+  /** Browser script for this page. */
+  script?: 'site' | 'home' | 'bridge' | 'line';
+  /** 3D code, fetched only when it is needed. */
+  scene?: 'scenes' | 'line-scene';
+  math?: boolean;
+  noindex?: boolean;
+  /** Structured data. */
+  data?: object[];
+}
+const { title, description, path, section, image = 'home', script = 'site', scene, math = false, noindex = false, data = [] } = Astro.props;
+const url = SITE + path;
+const picture = `${SITE}/og/${image}.jpg`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light" data-scene={scene && asset(scene + '.js')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('page-theme') === 'dark' ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+    {math && <link rel="stylesheet" href={asset('katex.css')} />}
+    <link rel="stylesheet" href={asset('site.css')} />
+    {data.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...d }).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header section={section} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <div id="say" class="vh" role="status" aria-live="polite"></div>
+    <script is:inline src={asset(script + '.js')}></script>
+  </body>
+</html>

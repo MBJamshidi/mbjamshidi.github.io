@@ -1,0 +1,21 @@
+title: "A neural networks approach for designing compact all-optical photonic crystal based AND logic gate"
+authors:
+  - { given: "Fariborz", family: "Parandin" }
+  - { given: "Salah I.", family: "Yahya" }
+  - { given: "Mehdi", family: "Rezaeenia" }
+  - { given: "Asghar", family: "Askarian" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Yazeed Yasin", family: "Ghadi" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Sahar", family: "Rezaee" }
+venue: "Journal of Optical Communications"
+year: 2025
+online: 2023
+type: journal
+volume: "45"
+number: "s1"
+pages: "s2627-s2636"
+doi: "10.1515/joc-2023-0328"
+key: parandin2025neural
+topics: ["Computing and signals"]

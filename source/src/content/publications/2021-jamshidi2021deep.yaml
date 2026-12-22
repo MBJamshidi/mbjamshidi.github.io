@@ -1,0 +1,31 @@
+title: "Deep Learning Techniques and COVID-19 Drug Discovery: Fundamentals, State-of-the-Art and Future Directions"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdeněk", family: "Peroutka" }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Vaclav", family: "Matousek" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Mirhamed", family: "Mirmozafari" }
+  - { given: "Zahra", family: "Malek" }
+  - { given: "Luigi", family: "La Spada" }
+  - { given: "Asal", family: "Sabet" }
+  - { given: "Mojgan", family: "Dehghani" }
+  - { given: "Morteza", family: "Jamshidi" }
+  - { given: "Mohammad Mahdi", family: "Honari" }
+  - { given: "Farimah", family: "Hadjilooei" }
+  - { given: "Alireza", family: "Jamshidi" }
+  - { given: "Pedram", family: "Lalbakhsh" }
+  - { given: "Hamed", family: "Hashemi-Dezaki" }
+  - { given: "Sahar", family: "Ahmadi" }
+  - { given: "Saeedeh", family: "Lotfi" }
+venue: "Emerging Technologies During the Era of COVID-19 Pandemic"
+series: "Studies in Systems, Decision and Control"
+publisher: "Springer International Publishing"
+year: 2021
+type: chapter
+pages: "9-31"
+doi: "10.1007/978-3-030-67716-9_2"
+key: jamshidi2021deep
+topics: ["Medicine and health"]

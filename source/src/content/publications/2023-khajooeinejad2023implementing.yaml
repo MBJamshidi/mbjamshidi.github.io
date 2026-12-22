@@ -1,0 +1,14 @@
+title: "Implementing Tensor-Organized Memory for Message Retrieval Purposes in Neuromorphic Chips"
+authors:
+  - { given: "Arash", family: "Khajooei Nejad" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Shahriar", family: "B. Shokouhi" }
+venue: "Computers"
+year: 2023
+type: journal
+volume: "12"
+number: "10"
+pages: "189"
+doi: "10.3390/computers12100189"
+key: khajooeinejad2023implementing
+topics: ["Computing and signals"]

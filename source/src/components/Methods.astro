@@ -1,0 +1,27 @@
+---
+import PaperLink from './PaperLink.astro';
+import { MOTIFS } from '../data/motifs';
+const methods = [
+  { id: 'pai', title: 'Physics AI', text: 'Data, physical laws and people all shape one model.', papers: [] },
+  { id: 'pinn', title: 'Physics-informed neural networks', text: 'The network is corrected whenever its answer breaks the governing equation.', papers: [['10.3390/computation14090208', 'Computation'], ['10.1109/jiot.2025.3621421', 'IEEE IoT Journal']] },
+  { id: 'hinn', title: 'Human-informed neural networks', text: 'An expert guides the network, and it learns how far to trust that guidance.', papers: [['10.1007/s44230-026-00173-2', 'Human-Centric Intelligent Systems']] },
+  { id: 'iot', title: 'Internet of Things', text: 'Many small sensors report through a gateway.', papers: [['10.3390/electronics12092016', 'Connected electric vehicles'], ['10.3390/sym15040821', '5G radio parts']] },
+  { id: 'iiot', title: 'Industrial IoT', text: 'Machines share one clock and one bus, and the twin runs beside the line.', papers: [['10.3390/pr11061703', 'Forging holder twin']] },
+  { id: 'iobnt', title: 'Internet of Bio-Nano Things', text: 'Cells talk in molecules. A nanosensor turns that into data.', papers: [['10.1016/j.compbiomed.2025.109970', 'Computers in Biology and Medicine'], ['10.1109/wcnc65185.2026.11555239', 'IEEE WCNC']] },
+] as const;
+---
+
+<div class="mos">
+  {
+    methods.map((m) => (
+      <article class="mo" id={`m-${m.id}`}>
+        <svg viewBox="0 0 300 180" aria-hidden="true" set:html={MOTIFS[m.id]} />
+        <h3>{m.title}</h3>
+        <p>{m.text}</p>
+        <div class="links">
+          {m.papers.length ? m.papers.map(([doi, label]) => <PaperLink doi={doi} label={label} />) : <a href="#method">See how it works</a>}
+        </div>
+      </article>
+    ))
+  }
+</div>

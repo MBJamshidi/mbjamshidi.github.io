@@ -1,0 +1,14 @@
+title: "CNN-FL for Biotechnology Industry Empowered by Internet-of-BioNano Things and Digital Twins"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Dinh Thai", family: "Hoang" }
+  - { given: "Diep N.", family: "Nguyen" }
+venue: "IEEE Internet of Things Magazine"
+year: 2024
+type: journal
+volume: "7"
+number: "5"
+pages: "54-63"
+doi: "10.1109/iotm.001.2400081"
+key: jamshidi2024cnn
+topics: ["Digital twins", "Biology and bio-nano"]

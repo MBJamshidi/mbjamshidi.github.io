@@ -1,0 +1,38 @@
+title: Brain
+field: life
+order: 2
+status: related
+width: w5
+note: Research illustration. Not a medical device and not for diagnosis or treatment.
+methods:
+- hinn
+- iot
+papers:
+- doi: 10.1109/iemcon.2018.8615039
+  label: Neural networks in cognitive science
+- doi: 10.3390/computers12100189
+  label: Brain-inspired memory
+lead: Electrodes record one side of the brain. A network on the other side has to explain those signals.
+observes:
+- A twin like this would read voltages from electrodes on or near the cortex, many times a second.
+physics:
+- text: A single nerve cell can be approximated as a leaky store of charge that fires when it fills up.
+- eq: \tau\,\frac{dV}{dt}=-(V-V_{\text{rest}})+R\,I(t)
+- text: The brain-inspired memory paper compares its design with neurons of this simplified kind.
+infers:
+- The idea is to find the hidden activity that best explains the recordings, and to say how sure the answer is.
+limits:
+- This is a concept. No paper listed here describes a brain twin.
+- The 2018 paper uses neural networks to analyse questionnaire data in cognitive psychology, and its answers were randomly generated for the test. The 2023 paper is about memory hardware inspired by the brain.
+art: brain
+alt: A brain split in two. Amber electrodes and leads record from the folded cortex. The other hemisphere is a clear shell holding a cyan neural network.
+card: Electrodes record one side. The twin on the other side is a network that has to explain those signals.
+pins:
+- text: Electrodes
+  x: 80
+  y: 19
+  kind: m
+- text: Twin network
+  x: 19
+  y: 13
+  kind: t

@@ -1,0 +1,34 @@
+---
+import { bibtex, details } from '../lib/bibtex';
+import type { Paper } from '../lib/publications';
+import { doiUrl, ext, TYPES } from '../lib/site';
+interface Props {
+  paper: Paper;
+  /** short: home page. plain: inside a twin page. full: publications page. */
+  variant?: 'short' | 'plain' | 'full';
+}
+const { paper: p, variant = 'short' } = Astro.props;
+const full = variant === 'full';
+const names = p.authors.map((a) => ({ name: [a.given, a.family].filter(Boolean).join(' '), self: a.self }));
+const more = details(p);
+const H = full ? 'h2' : 'h3';
+const id = (full ? '' : 'p-') + p.key;
+const text = [p.title, ...names.map((n) => n.name), p.venue, p.series, ...p.topics, TYPES[p.type], p.doi, p.year].filter(Boolean).join(' ');
+---
+
+<li id={id} data-text={full ? text : undefined} data-year={full ? p.year : undefined} data-topic={full ? p.topics.join('|') : undefined} data-type={full ? p.type : undefined}>
+  {variant !== 'plain' && <span class="num">{p.year}</span>}
+  <div>
+    <H class="pt-h">{p.title}</H>
+    <p>{names.map((n, i) => <>{i > 0 && ', '}{n.self ? <b>{n.name}</b> : n.name}</>)}</p>
+    <p><i>{p.venue}</i>{more && ' ' + more}{variant === 'plain' && ', ' + p.year}</p>
+    {full && <p class="topics"><span>{TYPES[p.type]}</span>{p.topics.map((t) => <span>{t}</span>)}</p>}
+    {full && <details><summary>BibTeX<span class="vh">: {p.title}</span></summary><pre id={`bib-${p.key}`} tabindex="0" role="region" aria-label={`BibTeX: ${p.title}`}>{bibtex(p)}</pre></details>}
+  </div>
+  <div class="links">
+    <a href={doiUrl(p.doi)} {...ext}>Read paper<span class="vh">: {p.title}</span></a>
+    {p.code && <a href={p.code} {...ext}>Code<span class="vh">: {p.title}</span></a>}
+    <button class="lk" data-bib={`bib-${p.key}`}>Copy BibTeX<span class="vh">: {p.title}</span></button>
+  </div>
+  {!full && <pre id={`bib-${p.key}`} hidden>{bibtex(p)}</pre>}
+</li>

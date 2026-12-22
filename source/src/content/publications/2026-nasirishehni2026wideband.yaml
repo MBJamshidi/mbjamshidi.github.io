@@ -1,0 +1,14 @@
+title: "Wideband Circularly Polarized Conformal Antenna with Physics-Informed Neural Network Modeling for IoBNT Capsule Endoscopy"
+authors:
+  - { given: "Pariya", family: "Nasirishehni" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Mehdi", family: "Mehranpour" }
+venue: "Bioengineering"
+year: 2026
+type: journal
+volume: "13"
+number: "6"
+pages: "620"
+doi: "10.3390/bioengineering13060620"
+key: nasirishehni2026wideband
+topics: ["Physics-informed AI", "Medicine and health", "Microwave and wireless", "Biology and bio-nano"]

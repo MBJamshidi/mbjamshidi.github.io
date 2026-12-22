@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BridgeDemo from '../components/BridgeDemo.astro';
+import Flow from '../components/Flow.astro';
+import Hero from '../components/Hero.astro';
+import Methods from '../components/Methods.astro';
+import PaperItem from '../components/PaperItem.astro';
+import Teachers from '../components/Teachers.astro';
+import TwinCard from '../components/TwinCard.astro';
+import { allPapers } from '../lib/publications';
+import { person, website } from '../lib/schema';
+import { CHECKED, ext, FIELDS, LINKS, NAME } from '../lib/site';
+
+const papers = await allPapers();
+const featured = papers.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!);
+const twins = (await getCollection('twins')).filter((t) => t.data.home).sort((a, b) => a.data.order - b.data.order);
+const fields = Object.entries(FIELDS);
+---
+
+<Base
+  title={`${NAME} | Digital Twins and Physics-Informed AI`}
+  description="Digital twins that combine physics, data and human expertise. Research, publications and working demonstrations."
+  path="/"
+  script="home"
+  scene="scenes"
+  math
+  data={[person, website]}
+>
+  <Hero />
+  <section id="method" class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>One way of working, from cells to the sea</h2>
+        <p>Physics AI joins these fields. Sensors observe a real system. A model bound by physics explains what they saw and says how sure it is. A person decides.</p>
+      </div>
+      <Flow />
+      <p class="sm muted">Illustrative curves, not measured data.</p>
+    </div>
+  </section>
+  <section id="twins">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Twins and research directions</h2>
+        <p>A published twin has a paper behind it. A concept shows a direction. All the scenes are illustrations, not results.</p>
+      </div>
+      <nav class="chips" aria-label="Fields">{fields.map(([id, f]) => <a class="chip" href={`#g-${id}`}>{f.title}</a>)}</nav>
+      {
+        fields.map(([id, f]) => (
+          <section class="cat" id={`g-${id}`} aria-labelledby={`h-${id}`}>
+            <div class="ch"><h3 id={`h-${id}`}>{f.title}</h3><p>{f.text}</p></div>
+            <div class="twins">{twins.filter((t) => t.data.field === id).map((t) => <TwinCard twin={t} />)}</div>
+          </section>
+        ))
+      }
+      <p class="after"><a href="/twins/">All twins, with filters</a></p>
+    </div>
+  </section>
+  <BridgeDemo />
+  <section id="methods" class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>The methods</h2>
+        <p>Physics AI is the umbrella. Two methods shape how a model learns, and three kinds of network bring it data.</p>
+      </div>
+      <Methods />
+      <Teachers />
+    </div>
+  </section>
+  <section id="publications">
+    <div class="wrap">
+      <div class="intro"><h2>Selected publications</h2></div>
+      <ol class="papers">{featured.map((p) => <PaperItem paper={p} />)}</ol>
+      <p class="more"><a href="/publications/">All {papers.length} publications with verified DOIs</a></p>
+    </div>
+  </section>
+  <section id="recognition" class="flush">
+    <div class="wrap">
+      <h2 class="vh">Research record</h2>
+      <dl class="facts">
+        <div><dt>{papers.length} publications</dt><dd>with verified DOIs, {CHECKED}</dd></div>
+        <div><dt>3,000+ citations</dt><dd><a href={LINKS.scholar} {...ext}>Google Scholar</a>, {CHECKED}</dd></div>
+        <div><dt>PhD, 2025</dt><dd><a href={LINKS.thesis} {...ext}>University of Technology Sydney</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="contact" class="band">
+    <div class="wrap contact">
+      <div>
+        <h2>Contact</h2>
+        <p>I’m glad to talk about digital twins, physics-informed or human-informed AI, and research or industry collaborations.</p>
+      </div>
+      <a class="btn pri" href={LINKS.linkedin} {...ext}>Message me on LinkedIn</a>
+    </div>
+  </section>
+</Base>

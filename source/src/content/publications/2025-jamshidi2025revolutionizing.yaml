@@ -1,0 +1,15 @@
+title: "Revolutionizing biological digital twins: Integrating internet of bio-nano things, convolutional neural networks, and federated learning"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Dinh Thai", family: "Hoang" }
+  - { given: "Diep N.", family: "Nguyen" }
+  - { given: "Dusit", family: "Niyato" }
+  - { given: "Majid Ebrahimi", family: "Warkiani" }
+venue: "Computers in Biology and Medicine"
+year: 2025
+type: journal
+volume: "189"
+pages: "109970"
+doi: "10.1016/j.compbiomed.2025.109970"
+key: jamshidi2025revolutionizing
+topics: ["Digital twins", "Biology and bio-nano"]

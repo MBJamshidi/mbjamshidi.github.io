@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperItem from '../../components/PaperItem.astro';
+import { allPapers } from '../../lib/publications';
+import { article, crumbs } from '../../lib/schema';
+import { CHECKED, ext, LINKS, NAME, TOPICS, TYPES } from '../../lib/site';
+
+const papers = await allPapers();
+const count = <T,>(values: T[]) => values.reduce((m, v) => m.set(v, (m.get(v) ?? 0) + 1), new Map<T, number>());
+const years = [...count(papers.map((p) => p.year))];
+const topics = count(papers.flatMap((p) => p.topics));
+const types = count(papers.map((p) => p.type));
+const filters = [
+  { id: 'topic', label: 'Topic', all: 'All topics', options: TOPICS.filter((t) => topics.has(t)).map((t) => [t, `${t} (${topics.get(t)})`]) },
+  { id: 'year', label: 'Year', all: 'All years', options: years.map(([y, n]) => [String(y), `${y} (${n})`]) },
+  { id: 'type', label: 'Type', all: 'All types', options: Object.entries(TYPES).filter(([k]) => types.has(k as never)).map(([k, v]) => [k, `${v}s (${types.get(k as never)})`]) },
+];
+---
+
+<Base
+  title={`Publications | ${NAME}`}
+  description={`${papers.length} publications on digital twins, physics-informed AI, medicine, energy and microwave engineering, with DOIs and BibTeX.`}
+  path="/publications/"
+  section="publications"
+  image="publications"
+  data={[crumbs([['Home', '/'], ['Publications', '/publications/']]), { '@type': 'ItemList', itemListElement: papers.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: article(p) })) }]}
+>
+  <div class="wrap phead">
+    <h1>Publications</h1>
+    <p class="lead">{papers.length} papers, each checked against its DOI record in {CHECKED}. <a href={LINKS.scholar} {...ext}>Google Scholar</a> has citation counts.</p>
+  </div>
+  <section class="plist">
+    <div class="wrap">
+      <form class="search js-only" id="pub-filter" role="search" aria-label="Publications">
+        <label class="grow"><span>Search</span><input type="search" id="q" name="q" autocomplete="off" spellcheck="false" placeholder="Title, author, venue or DOI" /></label>
+        {
+          filters.map((f) => (
+            <label>
+              <span>{f.label}</span>
+              <select id={`f-${f.id}`} name={f.id}>
+                <option value="">{f.all}</option>
+                {f.options.map(([v, t]) => <option value={v}>{t}</option>)}
+              </select>
+            </label>
+          ))
+        }
+      </form>
+      <div class="tools">
+        <p class="count" id="pub-count">{papers.length} publications</p>
+        <div class="links">
+          <button class="lk js-only" id="pub-reset" hidden>Clear filters</button>
+          <button class="lk js-only" id="pub-export">Download all as .bib</button>
+          <noscript><a href="/publications.bib" download="jamshidi-publications.bib">Download all as .bib</a></noscript>
+        </div>
+      </div>
+      <ol class="papers full" id="pubs">{papers.map((p) => <PaperItem paper={p} variant="full" />)}</ol>
+      <div class="none" id="pub-none" hidden><p>No paper matches. Try fewer words, or clear the filters.</p><button class="btn">Clear filters</button></div>
+    </div>
+  </section>
+</Base>

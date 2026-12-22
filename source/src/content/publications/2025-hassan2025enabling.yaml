@@ -1,0 +1,22 @@
+title: "Enabling technologies for Web 3.0: A comprehensive survey"
+authors:
+  - { given: "Md Arif", family: "Hassan" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Bui Duc", family: "Manh" }
+  - { given: "Nam H.", family: "Chu" }
+  - { given: "Chi-Hieu", family: "Nguyen" }
+  - { given: "Nguyen Quang", family: "Hieu" }
+  - { given: "Cong T.", family: "Nguyen" }
+  - { given: "Dinh Thai", family: "Hoang" }
+  - { given: "Diep N.", family: "Nguyen" }
+  - { given: "Nguyen", family: "Van Huynh" }
+  - { given: "Mohammad Abu", family: "Alsheikh" }
+  - { given: "Eryk", family: "Dutkiewicz" }
+venue: "Computer Networks"
+year: 2025
+type: journal
+volume: "264"
+pages: "111242"
+doi: "10.1016/j.comnet.2025.111242"
+key: hassan2025enabling
+topics: ["Computing and signals"]

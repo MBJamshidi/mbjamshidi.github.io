@@ -1,0 +1,19 @@
+---
+import { BUILT } from '../lib/built';
+import { ext, LINKS } from '../lib/site';
+const items = [
+  [LINKS.scholar, 'Google Scholar'],
+  [LINKS.orcid, 'ORCID'],
+  [LINKS.ieee, 'IEEE Xplore'],
+  [LINKS.linkedin, 'LinkedIn'],
+  [LINKS.github, 'GitHub'],
+  [LINKS.huggingface, 'Hugging Face'],
+] as const;
+---
+
+<footer>
+  <div class="wrap">
+    <ul>{items.map(([href, label]) => <li><a href={href} {...ext}>{label}</a></li>)}</ul>
+    <p>Last updated <time datetime={BUILT.iso}>{BUILT.text}</time></p>
+  </div>
+</footer>

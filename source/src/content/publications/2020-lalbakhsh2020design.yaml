@@ -1,0 +1,19 @@
+title: "A Design of a Dual-Band Bandpass Filter Based on Modal Analysis for Modern Communication Systems"
+authors:
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Seyed Morteza", family: "Alizadeh" }
+  - { given: "Amirhossein", family: "Ghaderi" }
+  - { given: "Alireza", family: "Golestanifar" }
+  - { given: "Bahare", family: "Mohamadzade" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Kaushik", family: "Mandal" }
+  - { given: "Wahab", family: "Mohyuddin" }
+venue: "Electronics"
+year: 2020
+type: journal
+volume: "9"
+number: "11"
+pages: "1770"
+doi: "10.3390/electronics9111770"
+key: lalbakhsh2020design
+topics: ["Microwave and wireless"]

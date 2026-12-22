@@ -1,0 +1,15 @@
+title: "A Conceptual Deep Learning Framework for COVID-19 Drug Discovery"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Maryam S.", family: "Sharifi-Atashgah" }
+  - { given: "Asal", family: "Sabet" }
+  - { given: "Zdenek", family: "Peroutka" }
+venue: "2021 IEEE 12th Annual Ubiquitous Computing, Electronics & Mobile Communication Conference (UEMCON)"
+year: 2021
+type: conference
+pages: "30-34"
+doi: "10.1109/uemcon53757.2021.9666715"
+key: jamshidi2021conceptual
+topics: ["Medicine and health"]

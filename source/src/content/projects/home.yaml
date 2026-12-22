@@ -1,0 +1,6 @@
+title: Home monitoring dataset
+repo: https://github.com/MBJamshidi/HomeMonitoringSystemDataSet
+kind: dataset
+licence: MIT
+order: 7
+description: Tabular smart-home sensor data for research and prototyping. The repository does not say how the data were collected.

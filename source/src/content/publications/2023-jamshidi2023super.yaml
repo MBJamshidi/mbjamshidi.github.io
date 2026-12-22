@@ -1,0 +1,17 @@
+title: "A Super-Efficient GSM Triplexer for 5G-Enabled IoT in Sustainable Smart Grid Edge Computing and the Metaverse"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Salah I.", family: "Yahya" }
+  - { given: "Leila", family: "Nouri" }
+  - { given: "Hamed", family: "Hashemi-Dezaki" }
+  - { given: "Abbas", family: "Rezaei" }
+  - { given: "Muhammad Akmal", family: "Chaudhary" }
+venue: "Sensors"
+year: 2023
+type: journal
+volume: "23"
+number: "7"
+pages: "3775"
+doi: "10.3390/s23073775"
+key: jamshidi2023super
+topics: ["Microwave and wireless", "Energy and power"]

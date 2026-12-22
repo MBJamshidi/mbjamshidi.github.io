@@ -1,0 +1,15 @@
+title: "A Modified Branch Line Coupler with Ultra-Wide Harmonics Rejection Using Resonators and Open-Ended Stubs"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Maryam Sadat", family: "Mohammadi" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Zdenek", family: "Peroutka" }
+venue: "2021 IEEE 12th Annual Ubiquitous Computing, Electronics & Mobile Communication Conference (UEMCON)"
+year: 2021
+type: conference
+pages: "860-865"
+doi: "10.1109/uemcon53757.2021.9666548"
+key: jamshidi2021modified
+topics: ["Microwave and wireless"]

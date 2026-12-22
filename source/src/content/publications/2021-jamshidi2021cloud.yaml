@@ -1,0 +1,15 @@
+title: "Cloud-based Machine Learning Techniques Implemented by Microsoft Azure for Designing Power Amplifiers"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Maryam S.", family: "Sharifi-Atashgah" }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Zdenek", family: "Peroutka" }
+venue: "2021 IEEE 12th Annual Ubiquitous Computing, Electronics & Mobile Communication Conference (UEMCON)"
+year: 2021
+type: conference
+pages: "41-44"
+doi: "10.1109/uemcon53757.2021.9666639"
+key: jamshidi2021cloud
+topics: ["Microwave and wireless"]

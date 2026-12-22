@@ -1,0 +1,13 @@
+title: "EKF Digital Twinning of Induction Motor Drives for the Metaverse"
+authors:
+  - { given: "Mohsen", family: "Ebadpour" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Zdenek", family: "Peroutka" }
+venue: "2022 20th International Conference on Mechatronics - Mechatronika (ME)"
+year: 2022
+type: conference
+pages: "1-6"
+doi: "10.1109/me54704.2022.9983341"
+key: ebadpour2022ekf
+topics: ["Digital twins", "Machines and materials", "Energy and power"]

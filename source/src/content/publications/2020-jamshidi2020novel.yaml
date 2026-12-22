@@ -1,0 +1,14 @@
+title: "A Novel Filter-based Power Divider for Wireless Communication in Intelligent Transportation Systems"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdenek", family: "Peroutka" }
+  - { given: "Sobhan", family: "Roshani" }
+venue: "2020 19th International Conference on Mechatronics - Mechatronika (ME)"
+year: 2020
+type: conference
+pages: "1-5"
+doi: "10.1109/me49197.2020.9286603"
+key: jamshidi2020novel
+topics: ["Microwave and wireless"]

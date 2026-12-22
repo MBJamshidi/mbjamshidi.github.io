@@ -1,0 +1,9 @@
+title: TwinLinePINN
+repo: https://github.com/MBJamshidi/TwinLinePINN
+kind: code
+licence: MIT
+order: 2
+description: A physics-informed neural network for lossy transmission lines, tested against a simulated cable.
+language: Python
+paper: 10.3390/computation14090208
+twin: transmission-line

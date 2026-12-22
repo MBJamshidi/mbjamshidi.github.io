@@ -1,0 +1,7 @@
+title: Building agents demo
+repo: https://github.com/MBJamshidi/Building-Agents-Demo
+kind: demo
+licence: MIT
+order: 5
+description: Three small rule-based agents that monitor and operate a building. The inputs are stand-ins, not a real building.
+language: Python

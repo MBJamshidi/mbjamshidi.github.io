@@ -1,0 +1,44 @@
+art: coax
+title: Transmission line
+field: energy
+order: 6
+status: published
+width: w12 flip
+demo: line
+methods:
+- pinn
+- pai
+papers:
+- doi: 10.3390/computation14090208
+  label: Computation
+lead: A voltage pulse shrinks as it runs along a cable. The twin works out how lossy the cable is from readings at its two ends.
+code:
+- label: TwinLinePINN on GitHub
+  url: https://github.com/MBJamshidi/TwinLinePINN
+  licence: MIT licence
+alt: A coaxial cable with its layers peeled back. Above it, an amber voltage wave shrinks along the line between dashed cyan envelopes.
+card: A signal fades as it travels. The twin works out how lossy the line is from readings at its two ends. This one runs as a working model.
+pins:
+- text: Predicted fade
+  x: 60
+  y: 20
+  kind: t
+- text: Measured ends
+  x: 84
+  y: 57
+  kind: m
+observes:
+- Voltage at the near end and the far end of the cable. In this demonstration a simulation stands in for the cable, and each reading carries up to 1% random error.
+infers:
+- Here the twin compares the two peaks and estimates α. It redraws the pulse from that estimate.
+- The paper takes on a harder task. It trains a physics-informed neural network to reproduce the voltage and current everywhere, then to recover the line’s own parameters. It recovers inductance and capacitance from noisy readings, and finds that the two loss parameters are only weakly identifiable.
+limits:
+- This demonstration is not the paper’s neural network. It uses a simulation and a two-reading estimate.
+- 'The 1 m length, 50 Ω impedance and pulse speed match the paper’s benchmark. The losses do not: the benchmark line is nearly lossless.'
+- The paper was tested against a simulation, not a physical cable.
+- Its weather and conductor-temperature extension is formulated but was not tested.
+physics:
+- text: The lossy telegrapher equations tie voltage and current together along the line.
+- eq: \frac{\partial V}{\partial x}+L^{\prime}\frac{\partial I}{\partial t}+R^{\prime}I=0,\qquad \frac{\partial I}{\partial x}+C^{\prime}\frac{\partial V}{\partial t}+G^{\prime}V=0
+- text: When losses are small and the ends are matched, a pulse fades by a single number that mixes both kinds of loss.
+- eq: \alpha\approx\frac{R^{\prime}}{2Z_0}+\frac{G^{\prime}Z_0}{2}

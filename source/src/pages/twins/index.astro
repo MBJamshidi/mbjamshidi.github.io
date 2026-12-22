@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TwinCard from '../../components/TwinCard.astro';
+import { crumbs } from '../../lib/schema';
+import { FIELDS, NAME, STATUS } from '../../lib/site';
+
+const twins = (await getCollection('twins')).sort((a, b) => a.data.order - b.data.order);
+// Keep each field together.
+const order = Object.keys(FIELDS);
+twins.sort((a, b) => order.indexOf(a.data.field) - order.indexOf(b.data.field));
+const filters = [
+  { name: 'field', label: 'Field', options: [['', 'All fields'], ...Object.entries(FIELDS).map(([k, f]) => [k, f.title])] },
+  { name: 'evidence', label: 'Evidence', options: [['', 'Any'], ['published', 'Published'], ['related', 'Related papers'], ['concept', 'Concept'], ['demo', 'Demonstration']] },
+];
+---
+
+<Base
+  title={`Twins | ${NAME}`}
+  description="Digital twins of living systems, energy, machines and structures. Each page says what is measured, which physics applies, and whether it is published or still a concept."
+  path="/twins/"
+  section="twins"
+  image="twins"
+  data={[crumbs([['Home', '/'], ['Twins', '/twins/']])]}
+>
+  <div class="wrap phead">
+    <h1>Twins</h1>
+    <p class="lead">Every system on this site, with what a twin would measure, the physics it obeys and how much of it is published.</p>
+  </div>
+  <section class="plist">
+    <div class="wrap">
+      <div class="filters js-only">
+        {
+          filters.map((f) => (
+            <div class="frow" role="group" aria-label={f.label}>
+              <span class="flabel" aria-hidden="true">{f.label}</span>
+              {f.options.map(([v, text]) => <button class="chip" data-filter={f.name} data-value={v} aria-pressed={v ? 'false' : 'true'}>{text}</button>)}
+            </div>
+          ))
+        }
+      </div>
+      <p class="count" id="twin-count">{twins.length} twins</p>
+      <div class="twins catalogue" id="catalogue">{twins.map((t) => <TwinCard twin={t} catalogue />)}</div>
+      <div class="none" id="twin-none" hidden><p>No twin matches both filters.</p><button class="btn">Show all twins</button></div>
+      <h2 class="h3x legend-h">What the labels mean</h2>
+      <dl class="defs">
+        {Object.values(STATUS).map((s) => <div><dt><span class:list={['st', s.cls]}>{s.label}</span></dt><dd>{s.text}</dd></div>)}
+        <div><dt><span class="st run">Computational demonstration</span></dt><dd>Something is calculated on the page while you watch. It is not the model from a paper.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

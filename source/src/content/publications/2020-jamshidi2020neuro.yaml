@@ -1,0 +1,17 @@
+title: "A neuro-based approach to designing a Wilkinson power divider"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Saeedeh", family: "Lotfi" }
+  - { given: "Hesam", family: "Siahkamari" }
+  - { given: "Bahare", family: "Mohamadzade" }
+  - { given: "Jaafar", family: "Jalilian" }
+venue: "International Journal of RF and Microwave Computer-Aided Engineering"
+year: 2020
+online: 2019
+type: journal
+volume: "30"
+number: "3"
+doi: "10.1002/mmce.22091"
+key: jamshidi2020neuro
+topics: ["Microwave and wireless"]

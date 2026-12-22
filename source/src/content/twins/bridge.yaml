@@ -1,0 +1,28 @@
+title: Bridge
+field: sea
+order: 12
+status: concept
+demo: bridge
+home: false
+methods:
+- pai
+- iot
+papers: []
+card: Take stiffness away with a slider. The twin finds out how much is gone from three sensors.
+alt: A suspension bridge in amber with vehicles crossing and three sensors. Its digital twin floats above it as a dashed cyan wireframe that bends with the predicted deflection.
+lead: Take stiffness away with the slider. The twin finds out how much is gone from three sensors.
+observes:
+- How far the deck bends at a quarter, half and three quarters of the span. In this demonstration a formula stands in for the bridge, and each reading carries up to 2% random error.
+physics:
+- text: The deck is treated as a simply supported beam. A load P at distance a from one end, with b the distance to the other end, bends it by
+- eq: w(x)=\frac{P\,b\,x\,(L^2-b^2-x^2)}{6\,L\,EI}\qquad (x\le a)
+- text: The stiffness EI is the number that damage reduces.
+infers:
+- The twin never sees the slider. Ten times a second it compares the bending it predicts with the three readings, then adjusts its stiffness by one step of gradient descent until the two agree.
+- In automated tests with noisy readings and moving loads, the estimate comes within 5% of the true stiffness at every damage level from 0 to 40%.
+limits:
+- This is a concept with a working model. No paper listed on this site covers a bridge.
+- A real suspension bridge does not behave like a simple beam. This is not a structural assessment.
+- Bending is drawn 120 times larger than calculated.
+art: bridge
+pins: []

@@ -1,0 +1,13 @@
+title: "A Compact Low-Pass Filter with Simple Structure and Sharp Roll-Off"
+authors:
+  - { given: "Mohammad", family: "Jamshidi", self: true }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+venue: "2020 International Conference on Applied Electronics (AE)"
+year: 2020
+type: conference
+pages: "1-4"
+doi: "10.23919/ae49394.2020.9232711"
+key: jamshidi2020compact
+topics: ["Microwave and wireless"]

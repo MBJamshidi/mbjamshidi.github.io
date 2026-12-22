@@ -1,0 +1,17 @@
+title: "Physics-Informed Neural Networks for Bio-Nano Digital Twins: A Multimodel Framework With IoBNT Integration"
+authors:
+  - { given: "Mohammad", family: "Jamshidi", self: true }
+  - { given: "Dinh", family: "Thai Hoang" }
+  - { given: "Diep N.", family: "Nguyen" }
+  - { given: "Dusit", family: "Niyato" }
+  - { given: "Majid", family: "Ebrahimi Warkiani" }
+venue: "IEEE Internet of Things Journal"
+year: 2025
+type: journal
+volume: "12"
+number: "24"
+pages: "53868-53884"
+doi: "10.1109/jiot.2025.3621421"
+key: jamshidi2025physics
+topics: ["Digital twins", "Physics-informed AI", "Biology and bio-nano"]
+featured: 4

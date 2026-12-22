@@ -1,0 +1,12 @@
+---
+import { STATUS } from '../lib/site';
+interface Props {
+  status: keyof typeof STATUS;
+  /** Also mark things that run on the page. */
+  runs?: boolean;
+}
+const { status, runs = false } = Astro.props;
+const s = STATUS[status];
+---
+
+<span class:list={['st', s.cls]}>{s.label}</span>{runs && <span class="st run">Computational demonstration</span>}

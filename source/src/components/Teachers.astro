@@ -1,0 +1,59 @@
+---
+import Math from './Math.astro';
+import data from '../data/teachers.json';
+import { doiUrl, ext, LINKS } from '../lib/site';
+const X = (t: number) => 8 + t * 624;
+const Y = (y: number) => 150 - y * (300 / 2.9);
+const sliders = [
+  ['d', 'c-m', 'Data', 'Ten noisy readings. The last one is from a faulty sensor.'],
+  ['p', 'c-t', 'Physics', 'A vibration equation with its damping set too low.'],
+  ['x', 'c-x', 'Expertise', '“It has always settled by the end.”'],
+] as const;
+const eq =
+  '\\min_{\\theta}\\;\\htmlClass{term-d}{\\mathcal{L}_{\\text{data}}(\\theta)}+\\htmlClass{term-p}{\\lambda\\,\\big\\lVert \\partial_t u_\\theta+\\mathcal{N}[u_\\theta]\\big\\rVert^2}+\\htmlClass{term-x}{\\mu\\,\\mathcal{L}_{\\text{expert}}(\\theta)}';
+---
+
+<div id="teachers">
+  <div class="intro">
+    <h3 class="h3x">Try it: three teachers</h3>
+    <p>A model can learn from measurements, from the governing equation and from people who know the system. Each one pulls the curve its own way.</p>
+  </div>
+  <div class="eq"><Math tex={eq} /></div>
+  <div class="teach">
+    <div>
+      <div id="teach">
+        {
+          sliders.map(([t, cls, name, sub]) => (
+            <label>
+              <span class="row"><b>{name}</b><output>75</output></span>
+              <small>{sub}</small>
+              <input type="range" min="0" max="100" value="75" class={cls} data-t={t} aria-label={`${name} weight`} />
+            </label>
+          ))
+        }
+      </div>
+      <div class="presets">
+        <button class="chip" data-preset="100,0,0">Data only</button><button class="chip" data-preset="75,75,0">Data and physics</button><button class="chip" data-preset="75,75,100">All three</button>
+      </div>
+    </div>
+    <div class="plotbox">
+      <svg class="plot" viewBox="0 0 640 330" role="img" aria-label="A vibration that dies away, with ten noisy readings and the fitted curve">
+        <line class="gr" x1="8" x2="632" y1="150" y2="150"></line>
+        <g id="zone">
+          <rect x={X(0.82)} y="40" width={X(1) - X(0.82)} height="220"></rect><line x1={X(0.82)} x2={X(1)} y1="150" y2="150"></line><text x={X(1)} y="32" text-anchor="end">expert: settled</text>
+        </g>
+        <path id="fit" d="M8 150"></path>
+        {data.td.map((t, i) => <circle class="pt" cx={X(t).toFixed(1)} cy={Y(data.yd[i]!).toFixed(1)} r="6.5" />)}
+        <text x={X(0.8)} y={(Y(data.yd[9]!) + 4).toFixed(0)} text-anchor="end">faulty reading</text><text x="8" y="324">start</text><text x="632" y="324" text-anchor="end">end</text>
+      </svg>
+      <div class="row legend">
+        <ul class="key"><li>Readings</li><li class="t">Fitted curve</li><li class="x">Expert hint</li></ul>
+        <span class="sm muted">Error against the true curve: <output id="t-err">0.08</output></span>
+      </div>
+    </div>
+  </div>
+  <p class="sm muted after">
+    Made-up data. The curves are exact least-squares fits worked out in advance, not a neural network and not results from a paper. The question of how far to trust human guidance is studied in the{' '}
+    <a href={doiUrl('10.1007/s44230-026-00173-2')} {...ext}>HINN paper</a> and its <a href={`${LINKS.github}/Human-Informed-Neural-Networks-HINN`} {...ext}>code</a>.
+  </p>
+</div>

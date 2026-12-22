@@ -1,0 +1,143 @@
+/* Pages other than the home page, and small helpers. */
+.flush { padding-top: 0 }
+.after { margin-top: 28px }
+.more { margin-top: 22px }
+.legend { margin-top: 10px }
+.ctl-s { font-weight: 700 }
+.console .time { margin-top: 20px }
+.console .hint { margin-top: 14px }
+.readings { padding: 48px 0 64px }
+.plotbox > h2 { font-size: 1.35rem; margin-bottom: 16px }
+html:not(.js) :is(.js-only, [data-bib], [data-filter]) { display: none }
+main:focus { outline: none }
+.st.run { border: 1.5px solid var(--twin); color: var(--twin) }
+.twt a { color: inherit; text-decoration: none }
+.twt a::after { content: ' →'; color: var(--twin) }
+.twt a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+
+/* Page heading */
+.phead { padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 44px) }
+.phead .lead { font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.5; max-width: 38em; margin-top: 22px; color: var(--muted) }
+.phead h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem) }
+.plist { padding: 0 0 clamp(72px, 9vw, 120px) }
+.count { font-weight: 700 }
+.none { padding: 48px 0; display: grid; gap: 18px; justify-items: start; border-top: 1px solid var(--line) }
+
+/* Twins catalogue */
+.filters { display: grid; gap: 14px; margin-bottom: 26px }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.flabel { width: 84px; font-size: .92rem; color: var(--muted) }
+.catalogue { grid-template-columns: repeat(3, 1fr); margin-top: 18px }
+.tw.tc { grid-column: auto; position: relative }
+.tw.tc .fig { height: 300px }
+.tw.tc h2 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.008em }
+.tw.tc .twt a::before { content: ''; position: absolute; inset: 0; z-index: 3 }
+.tw.tc:hover { border-color: var(--line2) }
+.tw.tc:has(a:focus-visible) { outline: 3px solid var(--twin); outline-offset: 3px }
+.tw.tc a:focus-visible { outline: none }
+.legend-h { margin: clamp(56px, 7vw, 88px) 0 20px }
+.defs { margin: 0; border-bottom: 1px solid var(--line) }
+.defs div { display: grid; grid-template-columns: 300px 1fr; gap: 6px 28px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line) }
+.defs dd { margin: 0; color: var(--muted) }
+
+/* Twin pages */
+.sts { display: flex; flex-wrap: wrap; gap: 8px }
+.leadbox { display: grid; gap: 16px }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5em }
+.crumb a:hover { color: var(--text) }
+.docs { padding: 56px 0 clamp(64px, 8vw, 104px) }
+.docs .papers { width: 100% }
+.docs .papers li + li { margin-top: 26px }
+.tstage.still .fig { display: grid; grid-template: 100% / 100%; place-items: center }
+.tstage.still .shot { position: relative; height: 100%; aspect-ratio: 1.23; max-width: 100% }
+.tstage.still .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.tstage .fig.live canvas { z-index: 2 }
+.tstage .fig.art:not(.live) :is(canvas, .tag3d) { visibility: hidden }
+.bdemo .tstage .fig { height: min(680px, 76svh); min-height: 560px; background: var(--sky2) }
+.bdemo .poster { object-position: 50% 50% }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px }
+.pager a { border: 1px solid var(--line2); border-radius: 10px; padding: 18px 22px; color: var(--text); text-decoration: none; font: 700 1.15rem/1.3 var(--font) }
+.pager a:last-child { text-align: right }
+.pager a:hover { border-color: var(--text) }
+.pager small { display: block; font: 400 .88rem/1.5 var(--font); color: var(--muted) }
+
+/* Publications */
+.search { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 14px; margin-bottom: 18px }
+.search label { display: grid; gap: 6px; font-size: .92rem; font-weight: 700; min-width: 0 }
+.search :is(input, select) { width: 100%; height: 48px; font: 400 1rem var(--font); color: var(--text); background-color: var(--surface); border: 1px solid var(--field); border-radius: var(--r); padding: 0 14px; text-overflow: ellipsis }
+.search input::placeholder { color: var(--muted); opacity: 1 }
+.search :is(input, select):hover { border-color: var(--text) }
+:root { --field: #6B7A93 }
+[data-theme='light'] { --field: #76839A }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; min-height: 48px }
+.lk:disabled { color: var(--muted); text-decoration: none; cursor: default }
+.papers.full li { scroll-margin-top: 88px }
+.papers.full li:target { background: color-mix(in srgb, var(--twin) 9%, transparent); box-shadow: -14px 0 0 color-mix(in srgb, var(--twin) 9%, transparent), 14px 0 0 color-mix(in srgb, var(--twin) 9%, transparent) }
+.papers .pt-h, .papers p { overflow-wrap: anywhere }
+.papers .topics { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: .88rem; margin-top: 6px }
+.papers .topics span:not(:last-child)::after { content: '·'; margin: 0 .6em }
+.papers details { margin-top: 4px }
+.papers summary { cursor: pointer; font-size: .92rem; min-height: 44px; width: max-content; padding: 11px 0 }
+.papers details pre { display: block; margin: 0 0 8px; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); font: 400 .82rem/1.6 var(--font); white-space: pre }
+
+/* Code */
+.plist .cat h2 { font-size: 1.75rem }
+.plist .cat:first-child { margin-top: 0 }
+.repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.repo { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: var(--sh); padding: 22px 24px 14px; display: flex; flex-direction: column; gap: 10px }
+.repo .kind { font-size: .88rem; color: var(--muted) }
+.repo h3 a { color: var(--text) }
+.repo > p:not(.kind) { font-size: .98rem }
+.repo .meta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: auto 0 0; padding-top: 10px; font-size: .9rem }
+.repo .meta div { display: flex; gap: 8px }
+.repo .meta dt { color: var(--muted) }
+.repo .meta dd { margin: 0; font-weight: 700 }
+.small-repos { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 28px }
+.small-repos a { display: inline-flex; align-items: center; min-height: 44px }
+
+/* About */
+.prose a { overflow-wrap: anywhere }
+.topicbars { list-style: none; padding: 0 !important; gap: 0 !important; width: 100% }
+.topicbars a { display: grid; grid-template-columns: 210px 1fr 2.4em; gap: 16px; align-items: center; min-height: 44px; color: var(--text); text-decoration: none }
+.topicbars a:hover span { text-decoration: underline }
+.topicbars i { height: 10px; border-radius: 0 4px 4px 0; width: var(--w); background: var(--twin) }
+.topicbars b { font: 400 .95rem var(--font); text-align: right }
+.path { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 66ch }
+.path li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line) }
+.path li:first-child { border-top: 0; padding-top: 0 }
+.path .num { color: var(--muted); font-size: .95rem }
+.path small { display: block; color: var(--muted); font-size: .92rem }
+
+/* 404 */
+.lost { padding: clamp(40px, 8vh, 96px) 0 clamp(80px, 14vh, 160px); background: var(--sky); min-height: 70svh }
+.lost svg { width: 100%; height: auto; display: block; margin-bottom: 32px }
+.lost path { stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.lost .cy { stroke-dasharray: 14 12; mask: none; opacity: .9 }
+.lost .lead { font-size: 1.2rem; margin-top: 18px; max-width: 34em }
+
+@media (max-width: 1100px) {
+  .catalogue, .repos { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 899px) {
+  .search { grid-template-columns: repeat(3, 1fr) }
+  .search .grow { grid-column: 1 / -1 }
+  .tw.tc .fig { height: 280px }
+}
+@media (max-width: 767px) {
+  .catalogue, .repos, .defs div, .pager { grid-template-columns: 1fr }
+  .flabel { width: 100% }
+  .small-repos { columns: 2 }
+  .topicbars a { grid-template-columns: 150px 1fr 2em; gap: 12px; font-size: .95rem }
+  .path li { grid-template-columns: 1fr; gap: 2px }
+  .bdemo .tstage .fig { height: 400px; min-height: 0 }
+  .phead, .thead { width: calc(100% - 40px) }
+  .tstage.still .shot { height: auto; width: 100% }
+}
+@media (max-width: 519px) {
+  .search { grid-template-columns: 1fr 1fr }
+  .search label:nth-child(2) { grid-column: 1 / -1 }
+  .small-repos { columns: 1 }
+}
+@media print {
+  .filters, .search, .tools, .pager, #nav, .ico { display: none }
+}

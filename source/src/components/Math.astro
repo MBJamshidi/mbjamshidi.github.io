@@ -1,0 +1,8 @@
+---
+import { math } from '../lib/math';
+interface Props {
+  tex: string;
+}
+---
+
+<Fragment set:html={math(Astro.props.tex)} />

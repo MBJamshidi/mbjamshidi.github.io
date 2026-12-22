@@ -1,0 +1,17 @@
+title: "Future of Drug Discovery: The Synergy of Edge Computing, Internet of Medical Things, and Deep Learning"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Omid", family: "Moztarzadeh" }
+  - { given: "Alireza", family: "Jamshidi" }
+  - { given: "Ahmed", family: "Abdelgawad" }
+  - { given: "Ayman S.", family: "El-Baz" }
+  - { given: "Lukas", family: "Hauer" }
+venue: "Future Internet"
+year: 2023
+type: journal
+volume: "15"
+number: "4"
+pages: "142"
+doi: "10.3390/fi15040142"
+key: jamshidi2023future
+topics: ["Medicine and health", "Computing and signals"]

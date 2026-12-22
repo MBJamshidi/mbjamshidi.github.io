@@ -1,0 +1,14 @@
+title: "Human-Informed Neural Networks (HINNs): Trust-Adaptive Learning with Expert Guidance"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+venue: "Human-Centric Intelligent Systems"
+year: 2026
+type: journal
+volume: "6"
+number: "4"
+pages: "691-722"
+doi: "10.1007/s44230-026-00173-2"
+key: jamshidi2026human
+topics: ["Human-centred AI"]
+code: https://github.com/MBJamshidi/Human-Informed-Neural-Networks-HINN
+featured: 1

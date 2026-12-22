@@ -1,0 +1,11 @@
+---
+interface Props {
+  expert?: boolean;
+}
+---
+
+<ul class="key">
+  <li><b>Measured</b> on the real thing</li>
+  <li class="t"><b>Twin</b>, what the model predicts</li>
+  {(Astro.props.expert ?? true) && <li class="x"><b>Expert</b>, human judgement</li>}
+</ul>

@@ -1,0 +1,39 @@
+title: Industrial manipulation
+field: robots
+order: 8
+status: related
+width: w7
+methods:
+- iiot
+- hinn
+papers:
+- doi: 10.3390/pr11061703
+  label: Forging holder twin
+- doi: 10.1109/iemcon.2018.8615104
+  label: Robots that learn from staff
+lead: A robot arm lifts hot steel with a magnetic holder, and a twin plans its next pose.
+observes:
+- A twin like this would read each joint’s current and position, and the state of the magnetic holder.
+physics:
+- text: The torque at each joint has to account for inertia, motion and gravity.
+- eq: M(q)\,\ddot q+C(q,\dot q)\,\dot q+g(q)=\tau
+infers:
+- The twin would predict the next pose. It would also notice when a joint needs more torque than it used to, which is an early sign of wear.
+limits:
+- This scene is a concept that puts two separate papers together.
+- In the 2023 paper a magnetic forging holder was designed, manufactured and given a digital twin. The 2018 paper simulates a six-axis arm in MATLAB that workers can correct. Neither describes the arm shown here.
+art: arm
+alt: A six-axis robot arm holds a glowing steel bar with a magnetic holder above a roller conveyor. An industrial gateway reads its joints. A dashed cyan outline shows its next pose.
+card: A magnetic forging holder was built and given a digital twin. A separate paper simulates a six-axis arm that learns from the people working beside it. This scene puts the two together.
+pins:
+- text: Next pose
+  x: 33
+  y: 18
+  kind: t
+- text: Magnetic holder
+  x: 81
+  y: 43
+- text: Gateway
+  x: 15
+  y: 41
+  kind: m

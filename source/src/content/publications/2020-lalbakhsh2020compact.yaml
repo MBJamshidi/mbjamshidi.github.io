@@ -1,0 +1,19 @@
+title: "A compact lowpass filter for satellite communication systems based on transfer function analysis"
+authors:
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Hesam", family: "Siahkamari" }
+  - { given: "Amirhossein", family: "Ghaderi" }
+  - { given: "Alireza", family: "Golestanifar" }
+  - { given: "Richard", family: "Linhart" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Roy B.V.B.", family: "Simorangkir" }
+  - { given: "Kaushik", family: "Mandal" }
+venue: "AEU - International Journal of Electronics and Communications"
+year: 2020
+type: journal
+volume: "124"
+pages: "153318"
+doi: "10.1016/j.aeue.2020.153318"
+key: lalbakhsh2020compact
+topics: ["Microwave and wireless"]

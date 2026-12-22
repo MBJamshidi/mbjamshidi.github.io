@@ -1,0 +1,16 @@
+title: "A Digital Twinning Approach for the Internet of Unmanned Electric Vehicles (IoUEVs) in the Metaverse"
+authors:
+  - { given: "Mohsen", family: "Ebadpour" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Hamed", family: "Hashemi-Dezaki" }
+  - { given: "Zdeněk", family: "Peroutka" }
+venue: "Electronics"
+year: 2023
+type: journal
+volume: "12"
+number: "9"
+pages: "2016"
+doi: "10.3390/electronics12092016"
+key: ebadpour2023digital
+topics: ["Digital twins", "Machines and materials", "Energy and power"]

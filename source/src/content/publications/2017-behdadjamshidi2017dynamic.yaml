@@ -1,0 +1,11 @@
+title: "A dynamic artificial neural network approach to estimate thermal behaviors of li-ion batteries"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Safdar", family: "Rostami" }
+venue: "2017 IEEE 2nd International Conference on Automatic Control and Intelligent Systems (I2CACIS)"
+year: 2017
+type: conference
+pages: "116-121"
+doi: "10.1109/i2cacis.2017.8239043"
+key: behdadjamshidi2017dynamic
+topics: ["Energy and power"]

@@ -1,0 +1,18 @@
+title: "A compact simple microstrip lowpass filter based on elliptical analyzed resonator"
+authors:
+  - { given: "Mohsen", family: "Hayati" }
+  - { given: "Saeedeh", family: "Lotfi" }
+  - { given: "Hesam", family: "Siahkamari" }
+  - { given: "Tomas", family: "Blecha" }
+  - { given: "Richard", family: "Linhart" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+venue: "Frequenz"
+year: 2022
+online: 2021
+type: journal
+volume: "76"
+number: "5-6"
+pages: "247-254"
+doi: "10.1515/freq-2021-0157"
+key: hayati2022compact
+topics: ["Microwave and wireless"]

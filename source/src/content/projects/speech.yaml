@@ -1,0 +1,7 @@
+title: Speech emotion support
+repo: https://github.com/MBJamshidi/speech-emotion-support
+kind: demo
+licence: MIT
+order: 6
+description: A Kessler distress questionnaire with a voice recording module. The repository describes it as non-diagnostic. It is a software demonstration, not a clinical tool.
+language: Python

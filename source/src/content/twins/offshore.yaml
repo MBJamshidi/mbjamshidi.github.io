@@ -1,0 +1,32 @@
+title: Offshore structure
+field: sea
+order: 11
+status: concept
+width: w12
+methods:
+- iot
+- pai
+papers: []
+lead: Salt water reaches the steel inside marine concrete long before the surface cracks. A twin would show engineers where to look first.
+observes:
+- Strain along the reinforcement, wave height, and how far salt has travelled into the concrete.
+physics:
+- text: Salt moves through concrete by diffusion, slowly and from the outside in.
+- eq: \frac{\partial c}{\partial t}=D\,\frac{\partial^2 c}{\partial x^2}
+infers:
+- The twin would estimate how much salt has reached the steel and how much strength is left in each shaft.
+limits:
+- This is a concept. No paper listed on this site covers an offshore structure.
+- The platform is an invented design and not a real site.
+art: offshore
+alt: An offshore platform on two reinforced concrete shafts, with the sea cut away. One shaft is opened to show its steel cage and a line of amber strain sensors. A dashed cyan copy of the shaft stands beside it.
+card: Salt water reaches the steel inside marine concrete long before the surface cracks. Strain sensors along the reinforcement would feed a twin of each shaft, so engineers know where to look first.
+pins:
+- text: Twin of the shaft
+  x: 20
+  y: 33
+  kind: t
+- text: Strain sensors
+  x: 42
+  y: 91
+  kind: m

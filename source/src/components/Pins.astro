@@ -1,0 +1,7 @@
+---
+interface Props {
+  pins: { text: string; x: number; y: number; kind?: string | undefined }[];
+}
+---
+
+{Astro.props.pins.map((p) => <span class:list={['pin', p.kind]} style={`--x:${p.x};left:${p.x}%;top:${p.y}%`} aria-hidden="true">{p.text}</span>)}

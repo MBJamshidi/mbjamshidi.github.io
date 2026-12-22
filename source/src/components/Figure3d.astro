@@ -1,0 +1,19 @@
+---
+// A 3D figure with still pictures behind it. Without JavaScript or WebGL the picture stays.
+interface Props {
+  id: string;
+  poster: string;
+  label: string;
+  /** Used in the pause button's name. */
+  motion: string;
+  main?: boolean;
+}
+const { id, poster, label, motion, main = false } = Astro.props;
+---
+
+<div class:list={['fig', { main }]}>
+  <img class="poster d" alt="" src={`/posters/${poster}-dark.webp`} loading="lazy" />
+  <img class="poster l" alt="" src={`/posters/${poster}-light.webp`} loading="lazy" />
+  <canvas id={`c-${id}`} role="img" aria-label={label}></canvas>
+  <button class="motion" data-motion={id} data-name={motion}><span></span></button>
+</div>

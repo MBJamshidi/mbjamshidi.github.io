@@ -1,0 +1,11 @@
+---
+import { paperFinder } from '../lib/publications';
+import { doiUrl, ext } from '../lib/site';
+interface Props {
+  doi: string;
+  label: string;
+}
+const p = (await paperFinder())(Astro.props.doi);
+---
+
+<a href={doiUrl(p.doi)} {...ext} title={p.title}>{Astro.props.label}, {p.year}</a>

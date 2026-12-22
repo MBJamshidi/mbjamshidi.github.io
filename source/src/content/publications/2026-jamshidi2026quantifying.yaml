@@ -1,0 +1,18 @@
+title: "Quantifying Macromolecular Transport and Retention Kinetics of Folate-Targeted Polymers in Breast Cancer: A Physics-Informed Differentiable Digital Twin Approach"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Morteza", family: "Jamshidi" }
+  - { given: "Omid", family: "Moztarzadeh" }
+  - { given: "Vahid", family: "Yaghoubi Naei" }
+  - { given: "Brian F.", family: "Yates" }
+venue: "ACS Omega"
+year: 2026
+type: journal
+volume: "11"
+number: "49"
+pages: "77389-77411"
+doi: "10.1021/acsomega.6c08392"
+key: jamshidi2026quantifying
+topics: ["Digital twins", "Physics-informed AI", "Medicine and health"]
+code: https://github.com/MBJamshidi/Folate-Polymers-Twin
+featured: 2

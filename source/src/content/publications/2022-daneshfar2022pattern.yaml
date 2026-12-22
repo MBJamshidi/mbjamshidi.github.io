@@ -1,0 +1,11 @@
+title: "A Pattern Recognition Framework for Signal Processing in Metaverse"
+authors:
+  - { given: "Fatemeh", family: "Daneshfar" }
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+venue: "2022 8th Iranian Conference on Signal Processing and Intelligent Systems (ICSPIS)"
+year: 2022
+type: conference
+pages: "1-5"
+doi: "10.1109/icspis56952.2022.10044059"
+key: daneshfar2022pattern
+topics: ["Computing and signals"]

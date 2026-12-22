@@ -1,0 +1,55 @@
+---
+import Figure3d from './Figure3d.astro';
+import Key from './Key.astro';
+interface Props {
+  /** On its own page the figure sits in the page column, as the transmission line does. */
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const label =
+  'A suspension bridge in amber with vehicles crossing and three sensors. Its digital twin floats above it as a dashed cyan wireframe that bends with the predicted deflection.';
+const Box = page ? 'div' : 'section';
+---
+
+<Box class={page ? 'bdemo' : 'hero demo'} id="bridge" data-near>
+  {
+    !page && (
+      <div class="copy">
+        <span class="st con">Concept, working model</span>
+        <h2>Try one: damage a bridge</h2>
+        <p class="lead">Take stiffness away with the slider. The twin finds out how much is gone from three sensors.</p>
+        <div class="acts"><button class="btn" id="run3d" hidden>Run the twin</button></div>
+      </div>
+    )
+  }
+  <div class={page ? 'tstage' : 'bare'}>
+    <Figure3d id="hero" poster="bridge" label={label} motion="bridge animation" main />
+    <div class="console" role="group" aria-label="Bridge twin controls">
+      <div>
+        <label for="damage" class="row"><span>Damage the bridge</span><output id="dmg-out" for="damage">0%</output></label>
+        <input type="range" id="damage" class="c-m" min="0" max="40" value="0" />
+        <p class="sm muted">The twin never sees this number.</p>
+      </div>
+      <div>
+        <dl class="reads">
+          <div><dt>True stiffness</dt><dd id="v-true" class="bar">100%</dd></div>
+          <div><dt>Twin’s estimate</dt><dd id="v-est" class="bar t">100%</dd></div>
+          <div><dt>Gap, twin to sensors</dt><dd id="v-gap" class="bar g">0.0 mm</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="row sm"><span class="ctl-s">Stiffness, last 12 seconds</span></div>
+        <svg class="plot" id="hist" viewBox="0 -4 336 104" role="img" aria-label="Strip chart of true stiffness and the twin’s estimate">
+          <line class="gr" x1="0" x2="300" y1="15.3" y2="15.3"></line><line class="gr" x1="0" x2="300" y1="76.7" y2="76.7"></line>
+          <line class="ax" x1="0" x2="300" y1="92" y2="92"></line><text x="306" y="19">100%</text><text x="306" y="80">60%</text>
+          <polyline class="ln-m wide" points="0,15.3 300,15.3"></polyline><polyline class="ln-t" points="0,15.3 300,15.3"></polyline>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="under">
+    <Key expert={!page} />
+    <p>Simplified beam model running in your browser. Illustrative, not a structural assessment. Bending is drawn 120 times larger than calculated.</p>
+  </div>
+  {page && <div class="wrap"><button class="btn" id="run3d" hidden>Run the twin</button></div>}
+</Box>

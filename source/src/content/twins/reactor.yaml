@@ -1,0 +1,42 @@
+title: Bio-nano bioprocess
+field: life
+order: 4
+status: published
+width: w7
+live: reactor
+methods:
+- pinn
+- iobnt
+papers:
+- doi: 10.1109/jiot.2025.3621421
+  label: IEEE IoT Journal
+- doi: 10.1109/wcnc65185.2026.11555239
+  label: Edge IoBNT, IEEE WCNC
+lead: A forecast of how a bacterial culture will grow, made ahead of the readings.
+observes:
+- How much bacteria there is, and how much food is left. In the papers these readings would arrive through nanosensors, over the Internet of Bio-Nano Things.
+physics:
+- text: The Monod equations link growth to food. Growth is fast while food is plentiful and slows as it runs out.
+- eq: \frac{dX}{dt}=\mu_{\text{max}}\frac{S}{K_s+S}\,X,\qquad \frac{dS}{dt}=-\frac{1}{Y}\,\mu_{\text{max}}\frac{S}{K_s+S}\,X
+infers:
+- The papers train physics-informed neural networks that must respect the Monod equations. They predict both curves from sparse readings.
+- The journal paper reports an average error of 0.0275 g/L across four of its five models.
+limits:
+- The live scene on this page solves the Monod equations with made-up constants. It is not the papers’ network and it shows no measured data.
+- The bacterium and its sensors are enlarged many times over.
+art: reactor
+alt: A stirred glass bioreactor full of green bacteria, with an amber probe. Beside it, one enlarged bacterium carries two nanosensors that send a signal.
+card: Growth kinetics and a neural network forecast a bacterial culture ahead of the readings.
+pins:
+- text: Probe
+  x: 66
+  y: 17
+  kind: m
+- text: Nanosensors
+  x: 74
+  y: 49
+  kind: m
+- text: Forecast
+  x: 16
+  y: 68
+  kind: t

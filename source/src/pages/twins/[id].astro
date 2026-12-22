@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import BridgeDemo from '../../components/BridgeDemo.astro';
+import LineDemo from '../../components/LineDemo.astro';
+import Math from '../../components/Math.astro';
+import PaperItem from '../../components/PaperItem.astro';
+import Pins from '../../components/Pins.astro';
+import Status from '../../components/Status.astro';
+import { paperFinder } from '../../lib/publications';
+import { article, crumbs } from '../../lib/schema';
+import { ext, FIELDS, METHODS, NAME, runs } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const order = Object.keys(FIELDS);
+  const list = (await getCollection('twins')).sort((a, b) => order.indexOf(a.data.field) - order.indexOf(b.data.field) || a.data.order - b.data.order);
+  return list.map((twin, i) => ({
+    params: { id: twin.id },
+    props: { twin, prev: list[(i + list.length - 1) % list.length]!, next: list[(i + 1) % list.length]! },
+  }));
+}
+const { twin, prev, next } = Astro.props;
+const t = twin.data;
+const find = await paperFinder();
+const papers = t.papers.map((p) => find(p.doi));
+// Only a published twin has measured or inferred anything.
+const real = t.status === 'published' || Boolean(t.demo);
+const script = t.demo ?? 'site';
+const scene = t.demo === 'line' ? 'line-scene' : t.demo === 'bridge' || t.live ? 'scenes' : undefined;
+const path = `/twins/${twin.id}/`;
+---
+
+<Base
+  title={`${t.title} twin | ${NAME}`}
+  description={t.lead}
+  path={path}
+  section="twins"
+  image={twin.id}
+  script={script}
+  scene={scene}
+  math
+  data={[crumbs([['Home', '/'], ['Twins', '/twins/'], [t.title, path]]), ...(t.status === 'published' ? papers.map(article) : [])]}
+>
+  <div class="wrap thead">
+    <p class="crumb"><a href="/twins/">Twins</a> / <a href={`/twins/?field=${t.field}`}>{FIELDS[t.field].title}</a> / {t.title}</p>
+    <div>
+      <p class="sts"><Status status={t.status} runs={runs(t)} /></p>
+      <h1>{t.title}</h1>
+    </div>
+    <div class="leadbox">
+      <p class="lead">{t.lead}</p>
+      {t.note && <p class="note">{t.note}</p>}
+    </div>
+  </div>
+  {t.demo === 'bridge' && <BridgeDemo page />}
+  {t.demo === 'line' && <LineDemo />}
+  {
+    !t.demo && (
+      <>
+        <div class="tstage still">
+          <div class="fig art">
+            <div class="shot"><Art name={t.art} alt={t.alt} eager sizes="(max-width:767px) 100vw, 740px" /><Pins pins={t.pins} /></div>
+            {t.live && (
+              <>
+                <canvas id={`c-${t.live}`} aria-hidden="true" />
+                <button class="chip live-b" data-live={t.live} aria-pressed="false"><span>Run live</span><span class="vh">: {t.title}</span></button>
+              </>
+            )}
+          </div>
+        </div>
+        <div class="under">
+          <ul class="key">
+            <li><b>Measured</b></li><li class="t"><b>Twin</b>, what a model predicts</li>
+            {t.pins.some((p) => p.kind === 'x') && <li class="x"><b>Expert</b>, human judgement</li>}
+          </ul>
+          <p>Illustration, not measured data.</p>
+        </div>
+      </>
+    )
+  }
+  <section class="docs">
+    <div class="wrap doc">
+      <h2>{real ? 'What is measured' : 'What it would measure'}</h2>
+      <div>{t.observes.map((p) => <p>{p}</p>)}</div>
+      <h2>Governing physics</h2>
+      <div>{t.physics.map((p) => ('eq' in p ? <Math tex={p.eq} /> : <p>{p.text}</p>))}</div>
+      <h2>{real ? 'What the twin infers' : 'What the twin would infer'}</h2>
+      <div>{t.infers.map((p) => <p>{p}</p>)}</div>
+      <h2>{t.status === 'related' ? 'Related papers' : 'Papers'}</h2>
+      <div>
+        {papers.length ? <ol class="papers">{papers.map((p) => <PaperItem paper={p} variant="plain" />)}</ol> : <p>None. This one is an idea.</p>}
+        {t.code.map((c) => <p><a href={c.url} {...ext}>{c.label}</a>, {c.licence}</p>)}
+      </div>
+      <h2>Limits</h2>
+      <div><ul>{t.limits.map((p) => <li>{p}</li>)}</ul></div>
+      <h2>Methods</h2>
+      <div><p class="tags">{t.methods.map((m) => <a href={`/#m-${m}`}>{METHODS[m]}</a>)}</p></div>
+    </div>
+    <nav class="wrap pager" aria-label="More twins">
+      <a href={`/twins/${prev.id}/`}><small>Previous</small>{prev.data.title}</a>
+      <a href={`/twins/${next.id}/`}><small>Next</small>{next.data.title}</a>
+    </nav>
+  </section>
+</Base>

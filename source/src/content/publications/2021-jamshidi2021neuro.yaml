@@ -1,0 +1,13 @@
+title: "Neuro-Fuzzy Approaches to Estimating Thermal Overstress Behavior of IGBTs"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdenek", family: "Peroutka" }
+  - { given: "Saeed", family: "Roshani" }
+venue: "2021 IEEE 19th International Power Electronics and Motion Control Conference (PEMC)"
+year: 2021
+type: conference
+pages: "843-850"
+doi: "10.1109/pemc48073.2021.9432584"
+key: jamshidi2021neuro
+topics: ["Energy and power"]

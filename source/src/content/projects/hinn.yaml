@@ -1,0 +1,8 @@
+title: Human-Informed Neural Networks
+repo: https://github.com/MBJamshidi/Human-Informed-Neural-Networks-HINN
+kind: code
+licence: MIT
+order: 1
+description: Expert guidance and data train one model, which learns how far to trust each. The case study uses share price and news data.
+language: Python
+paper: 10.1007/s44230-026-00173-2

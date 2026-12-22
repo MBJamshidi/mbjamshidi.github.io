@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Art from './Art.astro';
+import PaperLink from './PaperLink.astro';
+import Pins from './Pins.astro';
+import Status from './Status.astro';
+import { METHODS, runs } from '../lib/site';
+interface Props {
+  twin: CollectionEntry<'twins'>;
+  /** The home page varies card widths. The catalogue uses one size. */
+  catalogue?: boolean;
+}
+const { twin, catalogue = false } = Astro.props;
+const t = twin.data;
+const url = `/twins/${twin.id}/`;
+const evidence = [t.status, runs(t) && 'demo'].filter(Boolean).join(' ');
+const H = catalogue ? 'h2' : 'h4';
+---
+
+<article
+  class:list={['tw', catalogue ? 'tc' : t.width]}
+  id={catalogue ? undefined : `t-${t.art}`}
+  data-field={catalogue ? t.field : undefined}
+  data-evidence={catalogue ? evidence : undefined}
+>
+  <div class="fig art">
+    <div class="shot"><Art name={t.art} alt={t.alt} /><Pins pins={catalogue ? [] : t.pins} /></div>
+    {
+      t.live && !catalogue && (
+        <>
+          <canvas id={`c-${t.live}`} aria-hidden="true" />
+          <button class="chip live-b" data-live={t.live} aria-pressed="false">
+            <span>Run live</span>
+            <span class="vh">: {t.title}</span>
+          </button>
+        </>
+      )
+    }
+  </div>
+  <div class="tx">
+    <Status status={t.status} runs={catalogue && runs(t)} />
+    <H class="twt"><a href={url}>{t.title}</a></H>
+    <p>{t.card}</p>
+    {t.note && !catalogue && <p class="note">{t.note}</p>}
+    {!catalogue && <p class="tags">{t.methods.map((m) => <a href={`#m-${m}`}>{METHODS[m]}</a>)}</p>}
+    {
+      !catalogue && (
+        <div class="links">
+          {t.demo === 'line' && <a class="btn" href={url}>Open the twin</a>}
+          {t.papers.map((p) => <PaperLink {...p} />)}
+          {!t.papers.length && <span class="muted sm">No paper listed yet</span>}
+        </div>
+      )
+    }
+  </div>
+</article>

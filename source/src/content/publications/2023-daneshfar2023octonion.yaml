@@ -1,0 +1,12 @@
+title: "An octonion-based nonlinear echo state network for speech emotion recognition in Metaverse"
+authors:
+  - { given: "Fatemeh", family: "Daneshfar" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+venue: "Neural Networks"
+year: 2023
+type: journal
+volume: "163"
+pages: "108-121"
+doi: "10.1016/j.neunet.2023.03.026"
+key: daneshfar2023octonion
+topics: ["Computing and signals", "Human-centred AI"]

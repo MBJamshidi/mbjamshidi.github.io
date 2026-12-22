@@ -1,0 +1,33 @@
+---
+import { NAME } from '../lib/site';
+interface Props {
+  section?: string | undefined;
+}
+const { section } = Astro.props;
+const items = [
+  ['twins', 'Twins'],
+  ['publications', 'Publications'],
+  ['code', 'Code'],
+  ['about', 'About'],
+] as const;
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">{NAME}</a>
+    <nav id="nav" aria-label="Main">
+      {items.map(([id, label]) => <a href={`/${id}/`} aria-current={section === id ? 'true' : undefined}>{label}</a>)}
+      <a class="cta" href="/#contact">Contact</a>
+    </nav>
+    <button class="ico" id="theme" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path>
+      </svg>
+    </button>
+    <button class="ico" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+    </button>
+  </div>
+</header>

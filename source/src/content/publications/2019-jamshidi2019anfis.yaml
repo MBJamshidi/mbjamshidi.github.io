@@ -1,0 +1,13 @@
+title: "An ANFIS Approach to Modeling a Small Satellite Power Source of NASA"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Neda", family: "Alibeigi" }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Saeed", family: "Roshani" }
+venue: "2019 IEEE 16th International Conference on Networking, Sensing and Control (ICNSC)"
+year: 2019
+type: conference
+pages: "459-464"
+doi: "10.1109/icnsc.2019.8743333"
+key: jamshidi2019anfis
+topics: ["Energy and power"]

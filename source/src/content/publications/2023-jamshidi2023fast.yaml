@@ -1,0 +1,17 @@
+title: "A Fast Surrogate Model-Based Algorithm Using Multilayer Perceptron Neural Networks for Microwave Circuit Design"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Salah I.", family: "Yahya" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Muhammad Akmal", family: "Chaudhary" }
+  - { given: "Yazeed Yasin", family: "Ghadi" }
+  - { given: "Sobhan", family: "Roshani" }
+venue: "Algorithms"
+year: 2023
+type: journal
+volume: "16"
+number: "7"
+pages: "324"
+doi: "10.3390/a16070324"
+key: jamshidi2023fast
+topics: ["Microwave and wireless"]

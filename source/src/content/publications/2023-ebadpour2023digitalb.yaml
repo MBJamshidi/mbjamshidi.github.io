@@ -1,0 +1,16 @@
+title: "Digital Twin Model of Electric Drives Empowered by EKF"
+authors:
+  - { given: "Mohsen", family: "Ebadpour" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Hamed", family: "Hashemi-Dezaki" }
+  - { given: "Zdeněk", family: "Peroutka" }
+venue: "Sensors"
+year: 2023
+type: journal
+volume: "23"
+number: "4"
+pages: "2006"
+doi: "10.3390/s23042006"
+key: ebadpour2023digitalb
+topics: ["Digital twins", "Machines and materials", "Energy and power"]

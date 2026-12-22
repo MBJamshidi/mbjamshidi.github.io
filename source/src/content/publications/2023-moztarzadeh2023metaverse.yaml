@@ -1,0 +1,18 @@
+title: "Metaverse and Healthcare: Machine Learning-Enabled Digital Twins of Cancer"
+authors:
+  - { given: "Omid", family: "Moztarzadeh" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Saleh", family: "Sargolzaei" }
+  - { given: "Alireza", family: "Jamshidi" }
+  - { given: "Nasimeh", family: "Baghalipour" }
+  - { given: "Mona", family: "Malekzadeh Moghani" }
+  - { given: "Lukas", family: "Hauer" }
+venue: "Bioengineering"
+year: 2023
+type: journal
+volume: "10"
+number: "4"
+pages: "455"
+doi: "10.3390/bioengineering10040455"
+key: moztarzadeh2023metaverse
+topics: ["Digital twins", "Medicine and health"]

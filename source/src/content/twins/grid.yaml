@@ -1,0 +1,43 @@
+title: Smart grid
+field: energy
+order: 5
+status: related
+width: w12
+methods:
+- iot
+- pai
+papers:
+- doi: 10.1109/i2cacis.2017.8239043
+  label: Battery heat
+- doi: 10.1109/icspis.2017.8311587
+  label: Electricity prices
+- doi: 10.3390/sym15040821
+  label: Smart-grid radio parts
+lead: Solar, wind, batteries, a substation and homes, held in one model that keeps supply and demand in balance.
+observes:
+- A grid twin would read power flows, voltages and temperatures, along with the weather and the price.
+physics:
+- text: At every moment, what is generated has to equal what is used, stored and lost.
+- eq: \sum P_{\text{gen}}=\sum P_{\text{load}}+P_{\text{loss}}+\frac{dE_{\text{store}}}{dt}
+infers:
+- The twin would estimate the parts of the network that have no meter and test a schedule before anyone commits to it.
+limits:
+- This is a concept. No paper listed here describes a twin of a whole grid.
+- 'The related papers cover pieces of it: how a lithium-ion battery heats up, how the price in Queensland follows demand, and a radio component for connected sensors.'
+art: grid
+alt: 'A small power system: solar panels, three wind turbines, battery containers, homes, transmission towers and a substation transformer. The transformer sits inside a dashed cyan outline, its twin.'
+card: 'Solar, wind, batteries, a substation and homes held in one model that keeps supply and demand in balance. The related papers cover parts of it: battery temperature, electricity prices and the radio links that smart-grid sensors need.'
+pins:
+- text: Wind
+  x: 15
+  y: 14
+- text: Solar
+  x: 18
+  y: 80
+- text: Batteries
+  x: 86
+  y: 78
+- text: Substation twin
+  x: 50
+  y: 40
+  kind: t

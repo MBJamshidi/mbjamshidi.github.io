@@ -1,0 +1,27 @@
+title: "A Review of the Potential of Artificial Intelligence Approaches to Forecasting COVID-19 Spreading"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Zdeněk", family: "Peroutka" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Fariborz", family: "Parandin" }
+  - { given: "Zahra", family: "Malek" }
+  - { given: "Fatemeh", family: "Daneshfar" }
+  - { given: "Hamid Reza", family: "Niazkar" }
+  - { given: "Saeedeh", family: "Lotfi" }
+  - { given: "Asal", family: "Sabet" }
+  - { given: "Mojgan", family: "Dehghani" }
+  - { given: "Farimah", family: "Hadjilooei" }
+  - { given: "Maryam S.", family: "Sharifi-Atashgah" }
+  - { given: "Pedram", family: "Lalbakhsh" }
+venue: "AI"
+year: 2022
+type: journal
+volume: "3"
+number: "2"
+pages: "493-511"
+doi: "10.3390/ai3020028"
+key: jamshidi2022review
+topics: ["Medicine and health"]

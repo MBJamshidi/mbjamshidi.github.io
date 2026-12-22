@@ -1,0 +1,30 @@
+title: "Artificial Intelligence and COVID-19: Deep Learning Approaches for Diagnosis and Treatment"
+authors:
+  - { given: "Mohammad", family: "Jamshidi", self: true }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdenek", family: "Peroutka" }
+  - { given: "Farimah", family: "Hadjilooei" }
+  - { given: "Pedram", family: "Lalbakhsh" }
+  - { given: "Morteza", family: "Jamshidi" }
+  - { given: "Luigi La", family: "Spada" }
+  - { given: "Mirhamed", family: "Mirmozafari" }
+  - { given: "Mojgan", family: "Dehghani" }
+  - { given: "Asal", family: "Sabet" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Nima", family: "Bayat-Makou" }
+  - { given: "Bahare", family: "Mohamadzade" }
+  - { given: "Zahra", family: "Malek" }
+  - { given: "Alireza", family: "Jamshidi" }
+  - { given: "Sarah", family: "Kiani" }
+  - { given: "Hamed", family: "Hashemi-Dezaki" }
+  - { given: "Wahab", family: "Mohyuddin" }
+venue: "IEEE Access"
+year: 2020
+type: journal
+volume: "8"
+pages: "109581-109595"
+doi: "10.1109/access.2020.3001973"
+key: jamshidi2020artificial
+topics: ["Medicine and health"]

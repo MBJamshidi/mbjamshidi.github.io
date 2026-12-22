@@ -1,0 +1,13 @@
+title: "A computational intelligence method to estimate capacitance loss of electrolytic capacitors based on equivalent series resistance"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Neda", family: "Alibeigi" }
+  - { given: "Saeedeh", family: "Saberi" }
+  - { given: "Zhila", family: "Alibeigi" }
+venue: "2017 2nd International Conference on System Reliability and Safety (ICSRS)"
+year: 2017
+type: conference
+pages: "218-222"
+doi: "10.1109/icsrs.2017.8272824"
+key: jamshidi2017computational
+topics: ["Energy and power"]

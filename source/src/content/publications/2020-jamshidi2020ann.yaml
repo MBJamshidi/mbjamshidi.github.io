@@ -1,0 +1,13 @@
+title: "Using an ANN Approach to Estimate Output Power and PAE of A Modified Class-F Power Amplifier"
+authors:
+  - { given: "Mohammad Behdad", family: "Jamshidi", self: true }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Sobhan", family: "Roshani" }
+venue: "2020 International Conference on Applied Electronics (AE)"
+year: 2020
+type: conference
+pages: "1-6"
+doi: "10.23919/ae49394.2020.9232787"
+key: jamshidi2020ann
+topics: ["Microwave and wireless"]

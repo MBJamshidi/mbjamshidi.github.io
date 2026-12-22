@@ -1,0 +1,10 @@
+node_modules/
+dist/
+preview/
+.astro/
+public/assets/
+art/blender/out/
+*.pkl
+*.log
+.env*
+.DS_Store

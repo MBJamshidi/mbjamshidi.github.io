@@ -1,0 +1,23 @@
+title: "Hybrid Deep Learning Techniques for Predicting Complex Phenomena: A Review on COVID-19"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Sobhan", family: "Roshani" }
+  - { given: "Fatemeh", family: "Daneshfar" }
+  - { given: "Ali", family: "Lalbakhsh" }
+  - { given: "Saeed", family: "Roshani" }
+  - { given: "Fariborz", family: "Parandin" }
+  - { given: "Zahra", family: "Malek" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdeněk", family: "Peroutka" }
+  - { given: "Alireza", family: "Jamshidi" }
+  - { given: "Farimah", family: "Hadjilooei" }
+  - { given: "Pedram", family: "Lalbakhsh" }
+venue: "AI"
+year: 2022
+type: journal
+volume: "3"
+number: "2"
+pages: "416-433"
+doi: "10.3390/ai3020025"
+key: jamshidi2022hybridb
+topics: ["Medicine and health"]

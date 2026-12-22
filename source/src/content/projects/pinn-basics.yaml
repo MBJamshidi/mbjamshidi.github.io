@@ -1,0 +1,7 @@
+title: PINN basics
+repo: https://github.com/MBJamshidi/physics-informed-neural-networks-basics
+kind: teaching
+licence: MIT
+order: 4
+description: A first physics-informed neural network, taught with the wave equation.
+language: Python

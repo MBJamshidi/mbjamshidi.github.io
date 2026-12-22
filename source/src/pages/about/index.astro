@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPapers, paperFinder } from '../../lib/publications';
+import { crumbs, person } from '../../lib/schema';
+import { ext, LINKS, NAME, paperUrl, TOPICS } from '../../lib/site';
+
+const papers = await allPapers();
+const find = await paperFinder();
+const link = (doi: string) => paperUrl(find(doi).key);
+const topics = TOPICS.map((t) => ({ t, n: papers.filter((p) => p.topics.includes(t)).length })).sort((a, b) => b.n - a.n);
+const max = topics[0]!.n;
+const years = papers.map((p) => p.year);
+const path = [
+  ['2024–2026', 'University of Technology Sydney', 'Australia'],
+  ['2020–2024', 'University of West Bohemia, Pilsen', 'Czech Republic'],
+  ['2017–2020', 'Islamic Azad University, Kermanshah', 'Iran'],
+];
+---
+
+<Base
+  title={`About | ${NAME}`}
+  description="How the research of Mohammad (Behdad) Jamshidi grew from modelling hardware to digital twins of machines, cells and tumours."
+  path="/about/"
+  section="about"
+  image="about"
+  data={[crumbs([['Home', '/'], ['About', '/about/']]), { '@type': 'ProfilePage', mainEntity: person }]}
+>
+  <div class="wrap phead">
+    <h1>About</h1>
+    <p class="lead">I’m an interdisciplinary researcher in digital twins. I combine the physics of a system, the data it gives off and the judgement of the people who know it.</p>
+  </div>
+  <section class="docs">
+    <div class="wrap doc">
+      <h2>Research</h2>
+      <div class="prose">
+        <p>My early papers were about hardware. Most of the work from 2017 to 2021 used neural networks and fuzzy models to describe parts that are slow to simulate or hard to measure, such as batteries, capacitors, filters and power dividers.</p>
+        <p>The first digital twins followed in 2022. They covered a <a href={link('10.3390/info13070321')}>magnetic medical microrobot</a>, induction motor drives, a steel alloy and cancer. In 2023 the same approach reached a <a href={link('10.3390/pr11061703')}>forging holder</a>, <a href={link('10.3390/electronics12092016')}>electric vehicles</a> and <a href={link('10.1016/j.asoc.2023.110798')}>microorganisms</a>.</p>
+        <p>Living systems give very little data, so the twin has to lean on what physics already tells it. Recent papers train physics-informed networks on <a href={link('10.1109/jiot.2025.3621421')}>bioprocesses</a>, <a href={link('10.3390/computation14090208')}>transmission lines</a> and <a href={link('10.1021/acsomega.6c08392')}>drug transport in tumours</a>. The 2026 paper on <a href={link('10.1007/s44230-026-00173-2')}>human-informed neural networks</a> adds a third source, an expert, and lets the model learn how far to trust them.</p>
+      </div>
+      <h2>Topics</h2>
+      <div>
+        <ul class="topicbars">
+          {topics.map(({ t, n }) => (
+            <li><a href={`/publications/?topic=${encodeURIComponent(t)}`}><span>{t}</span><i style={`--w:${((n / max) * 100).toFixed(1)}%`} aria-hidden="true" /><b>{n}<span class="vh"> papers</span></b></a></li>
+          ))}
+        </ul>
+        <p class="sm muted">Papers per topic, {Math.min(...years)} to {Math.max(...years)}. A paper can belong to more than one.</p>
+      </div>
+      <h2>Doctorate</h2>
+      <div>
+        <p>PhD, University of Technology Sydney, 2025.</p>
+        <p>Thesis: <a href={LINKS.thesis} {...ext}>Federated and Physics-Informed AI Models for Real-Time Bio-Nano Digital Twins Using IoBNT</a></p>
+      </div>
+      <h2>Where the papers were written</h2>
+      <div>
+        <ol class="path">{path.map(([y, name, place]) => <li><span class="num">{y}</span><span>{name}<small>{place}</small></span></li>)}</ol>
+        <p class="sm muted">Affiliations printed on the papers, with the years those papers appeared. They are not employment dates.</p>
+      </div>
+      <h2>Contact</h2>
+      <div>
+        <p>I’m glad to talk about digital twins, physics-informed or human-informed AI, and research or industry collaborations.</p>
+        <p><a class="btn pri" href={LINKS.linkedin} {...ext}>Message me on LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

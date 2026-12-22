@@ -1,0 +1,17 @@
+title: "An intelligent digital twinning approach for complex circuits"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Saeedeh", family: "Lotfi" }
+  - { given: "Hesam", family: "Siahkamari" }
+  - { given: "Tomas", family: "Blecha" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdeněk", family: "Peroutka" }
+venue: "Applied Soft Computing"
+year: 2024
+type: journal
+volume: "154"
+pages: "111327"
+doi: "10.1016/j.asoc.2024.111327"
+key: jamshidi2024intelligent
+topics: ["Digital twins", "Microwave and wireless"]
+featured: 5

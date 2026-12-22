@@ -1,0 +1,19 @@
+title: "A Hybrid Technique Based on a Genetic Algorithm for Fuzzy Multiobjective Problems in 5G, Internet of Things, and Mobile Edge Computing"
+authors:
+  - { given: "Allahkaram", family: "Shafiei" }
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+  - { given: "Farzad", family: "Khani" }
+  - { given: "Jakub", family: "Talla" }
+  - { given: "Zdenêk", family: "Peroutka" }
+  - { given: "Rahma", family: "Gantassi" }
+  - { given: "Mohammed", family: "Baz" }
+  - { given: "Omar", family: "Cheikhrouhou" }
+  - { given: "Habib", family: "Hamam" }
+venue: "Mathematical Problems in Engineering"
+year: 2021
+type: journal
+volume: "2021"
+pages: "1-14"
+doi: "10.1155/2021/9194578"
+key: shafiei2021hybrid
+topics: ["Computing and signals"]

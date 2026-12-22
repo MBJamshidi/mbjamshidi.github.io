@@ -1,0 +1,14 @@
+title: "A Physics-Informed Neural Network Framework for Lossy Telegrapher Equations with a Formulated Multi-Physics Environmental Extension"
+authors:
+  - { given: "Mohammad (Behdad)", family: "Jamshidi", self: true }
+venue: "Computation"
+year: 2026
+type: journal
+volume: "14"
+number: "9"
+pages: "208"
+doi: "10.3390/computation14090208"
+key: jamshidi2026physics
+topics: ["Digital twins", "Physics-informed AI", "Energy and power"]
+code: https://github.com/MBJamshidi/TwinLinePINN
+featured: 3

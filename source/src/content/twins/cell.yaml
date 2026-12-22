@@ -1,0 +1,39 @@
+title: Living cell
+field: life
+order: 3
+status: related
+width: w5
+methods:
+- iobnt
+- pai
+papers:
+- doi: 10.1016/j.asoc.2023.110798
+  label: Microorganism twins
+- doi: 10.1016/j.compbiomed.2025.109970
+  label: Biological twins and IoBNT
+lead: The membrane decides what gets in, and that drives everything inside.
+observes:
+- A twin of a cell would need readings from sensors small enough to sit beside it, such as nanosensors that respond to ions or molecules.
+physics:
+- text: The flow through a membrane depends on how leaky it is and on the difference in concentration across it.
+- eq: J=P\,\left(c_{\text{out}}-c_{\text{in}}\right)
+infers:
+- The twin would estimate what is happening inside from what crosses the membrane.
+limits:
+- This is a concept. The related papers make twins of microorganisms, and neither models this cell.
+- The membrane, organelles and sensors are not drawn to one scale.
+art: cell
+alt: A cell cut open to show its two-layer membrane, nucleus, folded endoplasmic reticulum, Golgi stack and mitochondria. Amber ions stream through channels in the membrane, watched by small hexagonal sensors.
+card: The membrane controls what gets in, and that drives everything inside. The related papers make twins of microorganisms.
+pins:
+- text: Predicted flow
+  x: 50
+  y: 4
+  kind: t
+- text: Nanosensors
+  x: 15
+  y: 20
+  kind: m
+- text: Ion channels
+  x: 14
+  y: 50

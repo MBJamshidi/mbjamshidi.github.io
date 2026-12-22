@@ -1,0 +1,12 @@
+title: "Using artificial neural networks and system identification methods for electricity price modeling"
+authors:
+  - { given: "Mohammad", family: "Jamshidi", self: true }
+  - { given: "Hesam", family: "Siahkamari" }
+  - { given: "Morteza", family: "Jamshidi" }
+venue: "2017 3rd Iranian Conference on Intelligent Systems and Signal Processing (ICSPIS)"
+year: 2017
+type: conference
+pages: "43-47"
+doi: "10.1109/icspis.2017.8311587"
+key: jamshidi2017artificial
+topics: ["Energy and power"]
