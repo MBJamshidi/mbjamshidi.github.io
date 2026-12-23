@@ -111,23 +111,16 @@ def isolines(P, z, c, m, levels=(0.18, 0.3, 0.44, 0.6, 0.78, 0.98)):
 
 
 def model(loc, s):
-    """The physics model: an uneven glass body with a layered network and an open ribbon of human guidance."""
+    """An open layered neural network, without a surrounding enclosure."""
     g = group(loc, s)
     L = k.light
-    h = 0.045
-
-    def F(p):
-        d = smin(ell(p, (-0.5, 0, 0.05), (1.0, 0.72, 0.86)), ell(p, (0.62, 0.05, 0.3), (0.98, 0.72, 0.74)), 0.5)
-        d = smin(d, ell(p, (0.35, -0.05, -0.55), (0.62, 0.5, 0.5)), 0.4)
-        return smin(d, ell(p, (-0.2, 0, 0.86), (0.5, 0.42, 0.4)), 0.45)
-
-    ax = [np.arange(a, b, h) for a, b in ((-1.8, 1.9), (-1.1, 1.1), (-1.35, 1.55))]
-    v, f, _, _ = marching_cubes(F(np.stack(np.meshgrid(*ax, indexing="ij"), -1)), 0, spacing=(h,) * 3)
-    v = v + np.array([-1.8, -1.1, -1.35])
-    o = pyd("body", v.tolist(), f[:, ::-1].tolist(), film("orb", "#A9DCEB", "#4FAFD0", 0.36 if L else 0.16, 0.03))
-    m = o.modifiers.new("s", "SMOOTH")
-    m.factor = 0.5
-    m.iterations = 6
+    # Polished nodes and slender synapses remain distinct from dashed data paths.
+    node_c = mat("hero_neuron_cyan", "#0DA4BC" if L else "#61E0F5",
+                 r=0.13, metal=0.24, coat=1.0, emi=0.22 if L else 1.1)
+    node_a = mat("hero_neuron_amber", "#E99013" if L else "#FFB340",
+                 r=0.13, metal=0.22, coat=1.0, emi=0.18 if L else 1.0)
+    synapse = mat("hero_synapse", "#218A9C" if L else "#74D5E7",
+                  r=0.36, metal=0.12, emi=0.08 if L else 0.6)
     lay = [4, 6, 7, 8, 6, 3]
     P = []
     for i, n in enumerate(lay):
@@ -137,8 +130,8 @@ def model(loc, s):
         P.append(
             [V((x + 0.07 * math.sin(j * 2.1 + i), 0.26 * math.sin(j * 1.9 + i * 1.3), zc - hh + 2 * hh * j / (n - 1))) for j in range(n)]
         )
-    multi([[a, b] for a_, b_ in zip(P, P[1:]) for a in a_ for b in b_], 0.0095 if L else 0.0065, "cy")
-    [sph(p, 0.052 + 0.01 * ((j * 7 + i * 3) % 3), "glowA" if i == 0 else "glowC", q=3) for i, l in enumerate(P) for j, p in enumerate(l)]
+    multi([[a, b] for a_, b_ in zip(P, P[1:]) for a in a_ for b in b_], 0.0072 if L else 0.0049, synapse)
+    [sph(p, 0.052 + 0.01 * ((j * 7 + i * 3) % 3), node_a if i == 0 else node_c, q=4) for i, l in enumerate(P) for j, p in enumerate(l)]
     R = sm(
         [
             (-1.35, -1.0, -0.92),
