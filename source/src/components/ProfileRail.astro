@@ -1,0 +1,18 @@
+---
+interface Props { current?: string }
+const { current } = Astro.props;
+const menus = [["home","Overview","/","M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"],["twins","Digital twins","/twins/","M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"],["methods","Physics AI & methods","/#methods","M5 4h14M5 12h14M5 20h14M9 4v0M15 12v0M9 20v0"],["publications","Publications","/publications/","M6 3h9l3 3v15H6zM14 3v5h4M9 12h6M9 16h6"],["code","Code & datasets","/code/","m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"],["about","About","/about/","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2"],["contact","Contact","/#contact","M3 5h18v14H3zM3 6l9 7 9-7"]];
+const external = [["Google Scholar","https://scholar.google.com/citations?user=mtFk6hUAAAAJ&hl=en"],["ORCID","https://orcid.org/0000-0002-5312-6497"],["GitHub","https://github.com/MBJamshidi"],["LinkedIn","https://www.linkedin.com/in/mohammad-behdad-jamshidi-a0b45a71/"]];
+---
+<aside class="profile-rail" aria-label="Research portfolio navigation">
+  <a class="pr-profile" href="/about/">
+    <img class="pr-photo" width="640" height="683" src="/art/profile-behdad.webp" alt="Mohammad (Behdad) Jamshidi" decoding="async" />
+    <div class="pr-identity"><strong>Mohammad (Behdad)<br />Jamshidi</strong><span>Digital Twin Tech Lead</span><small>PhD · IEEE Senior Member</small></div>
+  </a>
+  <div class="pr-content">
+    <p class="pr-label">Explore the portfolio</p>
+    <nav class="pr-nav" aria-label="Portfolio">{menus.map(([key,label,href,d]) => <a href={href} aria-current={current === key ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}></path></svg><span>{label}</span></a>)}</nav>
+    <p class="pr-label pr-secondary">Research profiles</p>
+    <div class="pr-links">{external.map(([label,href]) => <a href={href} target="_blank" rel="noopener">{label}<span aria-hidden="true">↗</span></a>)}</div>
+  </div>
+</aside>

@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ProfileRail from '../components/ProfileRail.astro';
 import { asset } from '../lib/assets';
 import { NAME, SITE } from '../lib/site';
 
@@ -58,7 +59,10 @@ const picture = `${SITE}/og/${image}.jpg`;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header section={section} />
-    <main id="main" tabindex="-1"><slot /></main>
+    <div class="site-shell">
+      <ProfileRail current={section ?? (path === "/" ? "home" : undefined)} />
+      <main id="main" tabindex="-1"><slot /></main>
+    </div>
     <Footer />
     <div id="say" class="vh" role="status" aria-live="polite"></div>
     <script is:inline src={asset(script + '.js')}></script>
