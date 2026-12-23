@@ -115,12 +115,10 @@ def model(loc, s):
     g = group(loc, s)
     L = k.light
     # Polished nodes and slender synapses remain distinct from dashed data paths.
-    node_c = mat("hero_neuron_cyan", "#0DA4BC" if L else "#61E0F5",
-                 r=0.13, metal=0.24, coat=1.0, emi=0.22 if L else 1.1)
-    node_a = mat("hero_neuron_amber", "#E99013" if L else "#FFB340",
-                 r=0.13, metal=0.22, coat=1.0, emi=0.18 if L else 1.0)
-    synapse = mat("hero_synapse", "#218A9C" if L else "#74D5E7",
-                  r=0.36, metal=0.12, emi=0.08 if L else 0.6)
+    neuron = mat("hero_neuron_navy", "#153878" if L else "#224F9F",
+                 r=0.12, metal=0.20, coat=1.0, emi=0.04 if L else 0.23)
+    synapse = mat("hero_synapse_black", "#13151A", r=0.29,
+                  metal=0.20, coat=0.25)
     lay = [4, 6, 7, 8, 6, 3]
     P = []
     for i, n in enumerate(lay):
@@ -130,8 +128,8 @@ def model(loc, s):
         P.append(
             [V((x + 0.07 * math.sin(j * 2.1 + i), 0.26 * math.sin(j * 1.9 + i * 1.3), zc - hh + 2 * hh * j / (n - 1))) for j in range(n)]
         )
-    multi([[a, b] for a_, b_ in zip(P, P[1:]) for a in a_ for b in b_], 0.0072 if L else 0.0049, synapse)
-    [sph(p, 0.052 + 0.01 * ((j * 7 + i * 3) % 3), node_a if i == 0 else node_c, q=4) for i, l in enumerate(P) for j, p in enumerate(l)]
+    multi([[a, b] for a_, b_ in zip(P, P[1:]) for a in a_ for b in b_], 0.0048 if L else 0.0044, synapse)
+    [sph(p, 1.18 * (0.052 + 0.01 * ((j * 7 + i * 3) % 3)), neuron, q=4) for i, l in enumerate(P) for j, p in enumerate(l)]
     R = sm(
         [
             (-1.35, -1.0, -0.92),
