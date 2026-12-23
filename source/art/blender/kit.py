@@ -328,8 +328,13 @@ def mesh_outline(ob, ratio=0.12, thickness=0.009):
 
 
 def disc(r=4, z=0, h=0.28):
-    lathe([(0, z), (r - 0.12, z), (r - 0.03, z - 0.03), (r, z - 0.12), (r, z - h + 0.05), (r - 0.06, z - h), (0, z - h)], "base", n=160)
-    tube(ring((0, 0, z - 0.09), r + 0.004, 200), 0.022, "rim", cyc=True)
+    """Invisible contact-shadow floor in place of the decorative circular plinth."""
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, z - 0.008))
+    floor = bpy.context.object
+    floor.name = "contact_shadow_floor"
+    floor.is_shadow_catcher = True
+    floor.data.materials.append(mat("shadow_floor", "#C8CFD8" if k.light else "#26344C", r=0.83))
+    return floor
 
 
 def group(loc=(0, 0, 0), s=1, rz=0):
