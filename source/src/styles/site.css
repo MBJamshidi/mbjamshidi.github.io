@@ -2078,3 +2078,7 @@ html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
 [data-theme=light] .eco .pu,[data-theme=light] .eco .pu.t{fill:#1d2024}
 .monochrome-key{font-size:.9rem;color:var(--text);display:flex;gap:10px;align-items:center}
 .monochrome-key:before{content:"";width:32px;flex:none;border-top:2px dashed currentColor}
+
+/* Preserve the one-line name and role while giving them a wider column. */
+@media(min-width:900px){.hx .hw{grid-template-columns:minmax(360px,4.7fr) 7.3fr}.hx h1{font-size:min(3.1rem,7.7cqw)}.hx .role{font-size:1.68rem}}
+@media(max-width:899px){.hx .role{font-size:clamp(1.35rem,4vw,1.68rem)}}
