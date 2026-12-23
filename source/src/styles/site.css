@@ -2067,7 +2067,7 @@ html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
 .fs.mod .fd .f-fit{stroke-width:2.1;stroke-dasharray:6 4}
 
 /* Larger introduction, fitted to its grid column without wrapping the name. */
-.hx h1{font-size:min(2.7rem,8cqw)}
+.hx h1{font-size:min(2.7rem,7.7cqw)}
 .hx .role{font-size:1.45rem;margin-top:13px}
 .hx .lead{font-size:clamp(1.25rem,1.88vw,1.69rem);max-width:unset;margin-top:17px}
 .hx .acts .btn{font-size:clamp(.95rem,1.25vw,1.1rem)}
