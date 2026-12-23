@@ -68,6 +68,16 @@ export const DOMAINS: Domain[] = [
     dec: 'Engineer orders an inspection',
     f: (t) => 0.45 + 0.17 * Math.sin(t * 24) + 0.09 * Math.sin(t * 9.5 + 1) + 0.12 * t,
   },
+  {
+    id: 'cell',
+    name: 'Biological digital twins',
+    sys: 'Living cell and membrane',
+    obs: 'Molecular sensor readings',
+    mod: 'Membrane transport and mass balance',
+    unc: 'What can we infer inside the cell?',
+    dec: 'Researcher chooses the next measurement',
+    f: (t) => 0.16 + 0.58 * (1 - Math.exp(-t * 4.2)) + 0.05 * Math.sin(t * 14),
+  },
 ];
 export const W = 200,
   H = 110;

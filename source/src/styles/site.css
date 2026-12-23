@@ -789,19 +789,20 @@ input[type='range']::-moz-range-thumb {
   z-index: 2;
 }
 .hx h1 {
-  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-size: clamp(2rem, 3.45vw, 3.15rem);
 }
 .hx .lead {
   font-size: clamp(1.12rem, 1.45vw, 1.3rem);
   line-height: 1.5;
-  margin-top: 22px;
+  margin-top: 14px;
   max-width: 22em;
 }
 .hx .role {
-  margin-top: 16px;
+  margin-top: 10px;
   max-width: 27em;
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 1.12rem;
+  font-weight: 600;
 }
 .eco {
   position: relative;
@@ -940,7 +941,7 @@ a.chip {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .88fr) minmax(0, 1.35fr) minmax(0, 1.06fr) minmax(0, 1.02fr);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
@@ -956,6 +957,14 @@ a.chip {
 }
 .fs + .fs {
   border-left: 1px solid var(--line);
+}
+.fs.mod {
+  background: color-mix(in srgb, var(--twin) 6%, var(--surface));
+}
+@media (min-width: 900px) {
+  .fs.obs .fd { height: 110px; }
+  .fs.sys .fd, .fs.sys .thumb img { height: 146px; }
+  .fs.mod .fd { height: 140px; }
 }
 .fs b {
   font:
@@ -1062,8 +1071,8 @@ circle.am {
 .back {
   max-width: none;
   margin: 0 10% 34px;
-  height: 34px;
-  border: 2px dashed var(--twin);
+  height: 42px;
+  border: 3px solid var(--text);
   border-top: 0;
   border-radius: 0 0 12px 12px;
   position: relative;
@@ -1078,14 +1087,15 @@ circle.am {
   top: 0;
   border: 7px solid transparent;
   border-top: 0;
-  border-bottom: 11px solid var(--twin);
+  border-bottom: 11px solid var(--text);
 }
 .back span {
   transform: translateY(50%);
   background: var(--surface);
   padding: 0 14px;
-  font-size: 0.92rem;
-  color: var(--muted);
+  font-size: 0.94rem;
+  color: var(--text);
+  font-weight: 600;
   text-align: center;
   line-height: 1.4;
 }
