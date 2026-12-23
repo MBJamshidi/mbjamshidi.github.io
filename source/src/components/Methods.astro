@@ -1,23 +1,25 @@
 ---
 import PaperLink from './PaperLink.astro';
-import { MOTIFS } from '../data/motifs';
+import { MOTIFS, METHOD_SIGNALS } from '../data/motifs';
 const methods = [
-  { id: 'pai', title: 'Physics AI', text: 'Data, physical laws and people all shape one model.', papers: [] },
-  { id: 'pinn', title: 'Physics-informed neural networks', text: 'The network is corrected whenever its answer breaks the governing equation.', papers: [['10.3390/computation14090208', 'Computation'], ['10.1109/jiot.2025.3621421', 'IEEE IoT Journal']] },
-  { id: 'hinn', title: 'Human-informed neural networks', text: 'An expert guides the network, and it learns how far to trust that guidance.', papers: [['10.1007/s44230-026-00173-2', 'Human-Centric Intelligent Systems']] },
-  { id: 'iot', title: 'Internet of Things', text: 'Many small sensors report through a gateway.', papers: [['10.3390/electronics12092016', 'Connected electric vehicles'], ['10.3390/sym15040821', '5G radio parts']] },
-  { id: 'iiot', title: 'Industrial IoT', text: 'Machines share one clock and one bus, and the twin runs beside the line.', papers: [['10.3390/pr11061703', 'Forging holder twin']] },
-  { id: 'iobnt', title: 'Internet of Bio-Nano Things', text: 'Cells talk in molecules. A nanosensor turns that into data.', papers: [['10.1016/j.compbiomed.2025.109970', 'Computers in Biology and Medicine'], ['10.1109/wcnc65185.2026.11555239', 'IEEE WCNC']] },
+  { id: 'pai', title: 'Physics AI', text: 'Fuse observations, physical laws and human expertise to estimate the state of a system, predict its evolution and quantify uncertainty.', detail: 'SENSOR DATA → STATE ESTIMATION → PREDICTION', papers: [] },
+  { id: 'pinn', title: 'Physics-informed neural networks', text: 'Automatic differentiation evaluates the governing-equation residual. Training minimizes its weighted loss together with the data error and boundary constraints.', detail: 'L = Ldata + λp Lphysics + λb Lboundary', papers: [['10.3390/computation14090208', 'Computation'], ['10.1109/jiot.2025.3621421', 'IEEE IoT Journal']] },
+  { id: 'hinn', title: 'Human-informed neural networks', text: 'Expert guidance contributes an explicit learning objective; a trust weight balances human input against data and model evidence.', detail: 'EXPERT GUIDANCE → TRUST WEIGHT → LEARNING', papers: [['10.1007/s44230-026-00173-2', 'Human-Centric Intelligent Systems']] },
+  { id: 'iot', title: 'Internet of Things', text: 'Time-stamped sensor readings travel through gateways to the twin. New observations update the model and support monitoring or decisions.', detail: 'SAMPLE → TRANSMIT → UPDATE', papers: [['10.3390/electronics12092016', 'Connected electric vehicles'], ['10.3390/sym15040821', '5G radio parts']] },
+  { id: 'iiot', title: 'Industrial IoT', text: 'Time-aligned telemetry from machines and controllers feeds an edge twin for operational monitoring, state estimation and fault detection.', detail: 'FIELD SIGNALS → EDGE ESTIMATE → FEEDBACK', papers: [['10.3390/pr11061703', 'Forging holder twin']] },
+  { id: 'iobnt', title: 'Internet of Bio-Nano Things', text: 'Bio-nano sensing translates molecular observations into signals that a digital gateway can represent, exchange and use in a biological twin.', detail: 'MOLECULAR OBSERVATION → TRANSDUCTION → DIGITAL DATA', papers: [['10.1016/j.compbiomed.2025.109970', 'Computers in Biology and Medicine'], ['10.1109/wcnc65185.2026.11555239', 'IEEE WCNC']] },
 ] as const;
 ---
 
+<div class="methodbar"><p class="sm muted">Animated conceptual data flows. Not experimental results.</p><button class="chip method-motion" data-motion="methods" data-name="method diagrams"><span>Pause</span></button></div>
 <div class="mos">
   {
     methods.map((m) => (
       <article class="mo" id={`m-${m.id}`}>
-        <svg viewBox="0 0 300 180" aria-hidden="true" set:html={MOTIFS[m.id]} />
+        <svg viewBox="0 0 300 180" aria-hidden="true" set:html={MOTIFS[m.id] + METHOD_SIGNALS[m.id]} />
         <h3>{m.title}</h3>
         <p>{m.text}</p>
+        <p class="method-detail">{m.detail}</p>
         <div class="links">
           {m.papers.length ? m.papers.map(([doi, label]) => <PaperLink doi={doi} label={label} />) : <a href="#method">See how it works</a>}
         </div>

@@ -2034,3 +2034,26 @@ footer li a {
     padding: 5px 7px;
   }
 }
+
+
+/* Scientific method schematics: uneven editorial grid and controllable signal flow. */
+.methodbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.methodbar p{margin:0}.method-motion{flex:none}
+.mo{min-width:0;position:relative}
+.mo svg{max-height:224px}
+.mo .method-detail{font-size:.78rem;font-weight:700;letter-spacing:.035em;color:var(--text);border-top:1px solid var(--line);padding-top:9px}
+.mo .method-sig{offset-rotate:0deg;stroke:var(--surface);stroke-width:1.25;animation:method-signal 3.8s linear infinite}
+.method-sig.measured{fill:var(--measured)}.method-sig.twin{fill:var(--twin)}.method-sig.expert{fill:var(--expert)}
+@keyframes method-signal{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.methodbar:has([data-on="false"])+.mos .method-sig{animation-play-state:paused;opacity:0}
+html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
+@media(min-width:1050px){
+  .mos{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .mo#m-pai{grid-column:span 3}.mo#m-pinn{grid-column:span 5}.mo#m-hinn{grid-column:span 4}
+  .mo#m-iot{grid-column:span 3}.mo#m-iiot{grid-column:span 4}.mo#m-iobnt{grid-column:span 5}
+  .mo#m-pinn{background:color-mix(in srgb,var(--twin) 4%,var(--surface))}
+  .mo#m-iobnt{background:color-mix(in srgb,var(--twin) 4%,var(--surface))}
+  .mo#m-iot svg{max-height:154px}
+}
+@media(prefers-reduced-motion:reduce){.mo .method-sig{animation:none;opacity:0}}
+@media(max-width:550px){.methodbar{align-items:flex-start;flex-wrap:wrap}}
