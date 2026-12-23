@@ -8,5 +8,8 @@ for t in dark light; do
   for n in heart brain tumour grid offshore cell arm humanoid microrobot reactor motor coax bridge; do
     python run.py $n $t 1280 1040 40 "$PWD/out/$n-$t.png"
   done
+  for n in pai pinn hinn iot iiot iobnt network; do
+    python method_diagrams.py $n $t "$PWD/out/method-$n-$t.png"
+  done
 done
 cd ../.. && python art/export.py art/blender/out

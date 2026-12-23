@@ -1,6 +1,6 @@
 ---
 import PaperLink from './PaperLink.astro';
-import { MOTIFS, METHOD_SIGNALS } from '../data/motifs';
+import { methodArt } from '../data/method3d';
 const methods = [
   { id: 'pai', title: 'Physics AI', text: 'Fuse observations, physical laws and human expertise to estimate the state of a system, predict its evolution and quantify uncertainty.', detail: 'SENSOR DATA → STATE ESTIMATION → PREDICTION', papers: [] },
   { id: 'pinn', title: 'Physics-informed neural networks', text: 'Automatic differentiation evaluates the governing-equation residual. Training minimizes its weighted loss together with the data error and boundary constraints.', detail: 'L = Ldata + λp Lphysics + λb Lboundary', papers: [['10.3390/computation14090208', 'Computation'], ['10.1109/jiot.2025.3621421', 'IEEE IoT Journal']] },
@@ -16,7 +16,7 @@ const methods = [
   {
     methods.map((m) => (
       <article class="mo" id={`m-${m.id}`}>
-        <svg viewBox="0 0 300 180" aria-hidden="true" set:html={MOTIFS[m.id] + METHOD_SIGNALS[m.id]} />
+        <svg viewBox="18 18 264 144" aria-hidden="true" set:html={methodArt(m.id)} />
         <h3>{m.title}</h3>
         <p>{m.text}</p>
         <p class="method-detail">{m.detail}</p>

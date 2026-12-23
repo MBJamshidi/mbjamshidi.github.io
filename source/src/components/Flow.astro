@@ -1,6 +1,6 @@
 ---
 import Art from './Art.astro';
-import { net } from '../data/motifs';
+import { networkArt } from '../data/method3d';
 import { curves, DOMAINS } from '../lib/flow';
 const first = DOMAINS[0]!;
 const c = curves(0);
@@ -8,7 +8,7 @@ const now = Number(c.now);
 const steps = [
   ['sys', 'Physical system', ''],
   ['obs', 'Observation', `<g class="f-dots">${c.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g><path class="ax" d="M6 104H194"/>`],
-  ['mod', 'Physics-informed model', `<path class="f-fit" d="${c.fit}"/>${net(52, 55, [3, 4, 4, 2], 32, 21, 'faint')}`],
+  ['mod', 'Physics-informed model', `${networkArt()}<path class="f-fit" d="${c.fit}"/>`],
   ['unc', 'Uncertainty', `<path class="f-band" d="${c.band}"/><path class="f-past" d="${c.past}"/><path class="f-next" d="${c.next}"/><path class="ax" d="M${now} 6V104"/><text x="${now - 5}" y="16" text-anchor="end">now</text>`],
   ['dec', 'Human decision', '<path class="vx" d="M22 55H70M130 34L172 22M130 76L172 88"/><circle class="vf" cx="100" cy="42" r="13"/><path class="vf" d="M74 86c0-34 52-34 52 0z"/><circle class="cy" cx="180" cy="20" r="7"/><circle class="am" cx="180" cy="90" r="7"/>'],
 ] as const;

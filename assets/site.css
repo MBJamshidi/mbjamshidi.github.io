@@ -22,3 +22,10 @@ html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mo .method-sig{animation:none;opacity:0}}
 @media(max-width:550px){.methodbar{align-items:flex-start;flex-wrap:wrap}}
+
+/* Rendered method images with synchronized projected signal markers. */
+.method-picture.d{display:none}[data-theme=dark] .method-picture.l{display:none}[data-theme=dark] .method-picture.d{display:inline}
+.mo .method-label{font-size:11.8px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:2.4px;stroke-linejoin:round}
+.fs.mod .fd .f-fit{stroke-width:2.1;stroke-dasharray:6 4}
+
+.hx h1{font-size:min(2.7rem,8cqw)}.hx .role{font-size:1.45rem;margin-top:13px}.hx .lead{font-size:clamp(1.25rem,1.88vw,1.69rem);max-width:unset;margin-top:17px}.hx .acts .btn{font-size:clamp(.95rem,1.25vw,1.1rem)}@media(max-width:550px){.hx .role{font-size:1.22rem}.hx .lead{font-size:1.25rem}}
