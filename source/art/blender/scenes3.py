@@ -1,7 +1,7 @@
 # Opening picture, second version: one landscape, six systems of different size and height, one physics model.
 from kit import *
 import scenes1 as A, scenes2 as B
-from heart import heart, sm, smin, ell, cone, nrm, marching_cubes
+from heart import heart, heart_twin, sm, smin, ell, cone, nrm, marching_cubes
 
 rg = random.Random(4)
 
@@ -152,9 +152,8 @@ def model(loc, s):
         ],
         10,
     )
-    n = len(R)
-    tube(R, 1, "vio", radii=[0.045 * math.sin(math.pi * min(1, max(0.04, (i + 1) / n) * 1.0)) ** 0.6 + 0.006 for i in range(n)])
-    [sph(R[i], r, "vio", q=3) for i, r in ((12, 0.085), (31, 0.06), (57, 0.075))]
+    mono = mat("hero_signal", "#1D2024" if L else "#D7DCE3", 0.53)
+    dash(R, 0.012, mono, on=0.14, off=0.085)
     k.par = g.parent
 
 
@@ -398,14 +397,17 @@ def hero3():
     slab(BT, 0.62, 0.7, land2)
     isolines(P, 0.012, [(0.1, 0.3, 2.8, 1.0), (-4.0, -2.5, 1.7, 0.6)], mat("iso", "#9DB2C8" if L else "#3E6C98", 0.4, emi=0 if L else 0.35))
     model(CORE, 1.52)
-    H0, HS = V((-3.45, -3.3, 1.02)), 0.563
+    H0, HS = V((-4.0, -3.3, 1.02)), 0.563
     g = group(H0, HS, 0.1)
-    heart()
+    heart(mesh_=False)
     from heart import snap
 
     e0 = V(snap((-0.05, -1, -0.25), 0.02))
     cyl(e0 + V((0, 0.03, 0)), e0 - V((0, 0.06, 0)), 0.075, "amber", bev=0.02)
     sph(e0 - V((0, 0.07, 0)), 0.04, "glowA", q=3)
+    k.par = None
+    group((-2.43, -3.12, 0.97), 0.49, 0.1)
+    heart_twin()
     k.par = None
     q0 = H0 + (e0 - V((0, 0.08, 0))) * HS
     tube(sm([q0, q0 + V((-0.3, -0.35, -0.42)), V((-4.55, -4.25, 0.2)), V((-5.6, -4.0, 0.13)), V((-6.3, -3.55, 0.14))], 12), 0.012, "amber")
@@ -425,13 +427,13 @@ def hero3():
     )
     under(lambda: A.brain(6), (-6.5, 3.35, 0.62), 0.6, 0.1, drop=())
     cyl((-5.3, 1.3, 0), (-5.3, 1.3, 1.6), 0.03, "steel") if 0 else None
-    under(A.grid, (-2.45, 5.05, 0.88), 0.55, 0.1)
-    e = under(A.offshore, (5.3, 5.4, -1.02), 0.56, -0.12, drop=("sea", "bed"))
-    under(B.arm, (7.25, 1.3, 0.13), 0.5, -0.08)
-    span((2.72, -3.95, 0.02), 0.74, 0.09)
-    A_ = "amber" if L else "glowA"
+    under(A.grid, (-2.45, 5.05, 0.88), 0.6875, 0.1)
+    e = under(A.offshore, (5.3, 5.4, -1.02), 0.70, -0.12, drop=("sea", "bed"))
+    under(B.arm, (7.10, 1.3, 0.13), 0.625, -0.08)
+    span((2.72, -3.95, 0.02), 0.925, 0.09)
+    mono = mat("hero_signal", "#1D2024" if L else "#D7DCE3", 0.53)
     for m, t in LINKS.values():
-        tube(sm(m, 10), 0.03, A_)
-        dash(sm(t, 12), 0.027, on=0.2, off=0.13)
-        sph(m[0], 0.058, "glowA", q=3)
-        sph(t[-1], 0.062, "glowC", q=3)
+        dash(sm(m, 10), 0.012, mono, on=0.14, off=0.085)
+        dash(sm(t, 12), 0.012, mono, on=0.14, off=0.085)
+        sph(m[0], 0.035, mono, q=3)
+        sph(t[-1], 0.035, mono, q=3)

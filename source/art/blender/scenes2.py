@@ -1,4 +1,5 @@
 from kit import *
+from math import sin, cos, pi
 import scenes1 as A
 
 rg = random.Random(9)
@@ -33,7 +34,7 @@ def helix(p, d, L, r, n, wr, m, up=V((0, 0, 1))):
     tube(pts, wr, m, res=6)
 
 
-def microrobot():
+def microrobot_lab():
     """Magnetic micromanipulation cell: coil array around a glass chip, helical microrobots placing a microgear."""
     L = k.light
     disc(3.9)
@@ -108,6 +109,61 @@ def microrobot():
     cyl((0, 0.1, 2.75), (0, 0.1, 3.3), 0.2, "dark", bev=0.03)
     cyl((0, 0.1, 2.5), (0, 0.1, 2.75), 0.12, "steel", r2=0.18, bev=0.02)
     tube(ring((0, 0.1, 2.5), 0.13, 40), 0.028, "glowA", cyc=True)
+
+
+def microrobot():
+    """Conceptual in-body magnetic microrobots and a separate meshed vascular twin; not to scale."""
+    L = k.light
+    disc(3.9)
+    tissue = mat("vascular_tissue", "#C59B94" if L else "#936E7B", .55, 0, .10, sss=.3, noise_=11)
+    wall = film("vessel_wall", "#C57578", "#AE657E", .25, r=.24)
+    meshskin = film("vessel_twin", "#B0DDE7", "#40BDD0", .12, r=.22)
+    rng = random.Random(47)
+    def centre(x, y):
+        return V((x + .17 * sin(y*1.15), y, 1.12 + .07*cos(y)))
+    def vessel(x, twin=False):
+        VERT=[]; F=[]; n=33; m=36
+        for i in range(n):
+            y=-2.25+i*4.5/(n-1)
+            p=centre(x,y)
+            r=.66+.04*cos(y*1.5)
+            for j in range(m):
+                t=2*pi*j/m
+                VERT.append(tuple(p+V((r*cos(t),0,r*sin(t)))))
+        for i in range(n-1):
+            for j in range(m):
+                F.append((i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j))
+        obj=pyd("vascular mesh" if twin else "vessel wall",VERT,F,meshskin if twin else wall)
+        if twin:
+            mesh_outline(obj,.23,.013)
+        else:
+            for y in (-2.24,2.24):
+                p=centre(x,y)
+                r=.66+.04*cos(y*1.5)
+                tube(ring(p,r,60,ax="y"),.07,tissue,cyc=True)
+            for i in range(19):
+                y=rng.uniform(-2.1,2.1)
+                while abs(y+.65)<.48 or abs(y-.85)<.48:
+                    y=rng.uniform(-2.1,2.1)
+                p=centre(x,y)+V((rng.uniform(-.45,.45),0,rng.uniform(-.34,.12)))
+                A._rbc(p,(rng.uniform(0,3),rng.uniform(0,3),rng.uniform(0,3)))
+        for i,y in enumerate((-.65,.85)):
+            p=centre(x,y)+V((.10*(-1)**i,0,.24))
+            m="cy" if twin else mat("medicalbot", "#8997A8" if L else "#BAC8DD",.23,1,.35)
+            d=V((.10*(-1)**i,.99,0)).normalized()
+            g=group(p,1.12)
+            cyl(-d*.10,d*.16,.15,"cy" if twin else "gold",r2=.12,n=32,bev=.025)
+            helix(-d*.12,-d,.7,.11,3.2,.031,m)
+            if twin:
+                dashed=[(-.33, -.73,0),(.0,-.30,0),(.13,.2,0),(.16,.8,0)]
+                dash(dashed,.015,"cy",on=.10,off=.055)
+            k.par=g.parent
+    # A physical vascular tissue vignette, separate from its digital reconstruction.
+    box((-1.55,0,.20),(2.0,4.9,.32),tissue,bev=.27)
+    vessel(-1.55,False)
+    box((1.55,0,.20),(2.0,4.9,.20),film("twin_base","#C1EAED","#3CA5BC",.22,r=.22),bev=.23)
+    vessel(1.55,True)
+    dash([(-.66,-.15,.85),(-.3,-.15,.85),(.3,-.15,.85),(.66,-.15,.85)],.018,"cy",on=.12,off=.08)
 
 
 def arm():

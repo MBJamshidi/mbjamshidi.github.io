@@ -31,16 +31,16 @@ code:
   url: https://github.com/MBJamshidi/Folate-Polymers-Twin
   licence: MIT licence
 art: tumour
-alt: A tumour cluster beside a blood vessel. Beaded amber polymer chains with cyan folate tips dock on the blue receptors of the nearest cancer cell. Dashed cyan arcs mark the predicted spread.
+alt: An illustrative tumour tissue cluster and nearby blood vessel, with molecular signals shown alongside a separate translucent, meshed digital representation of the tumour.
 card: How folate-targeted polymers spread through breast tumours and how long they stay, estimated from eight time points in mice.
 pins:
 - text: Blood vessel
   x: 17
   y: 28
-- text: Predicted spread
-  x: 22
-  y: 92
+- text: Transparent tumour twin
+  x: 76
+  y: 22
   kind: t
 - text: Folate receptors
-  x: 82
-  y: 74
+  x: 39
+  y: 75

@@ -189,9 +189,9 @@ def heart(h=0.026, mesh_=True):
     T = [
         lin(x)
         for x in (
-            ("#CF5A50", "#C95249", "#C76A5E", "#BE5F57", "#E0382F", "#4A74D8", "#4468CC", "#D9574E")
+            ("#9F4748", "#9B4142", "#AF6258", "#9C514C", "#A63D37", "#776A80", "#72657D", "#B34D48")
             if L
-            else ("#C94F47", "#C2463F", "#BF5E54", "#B4544E", "#E2352D", "#4C7CF0", "#4370E0", "#D2504A")
+            else ("#A14A47", "#92403E", "#AD5D54", "#98534B", "#B54740", "#81758A", "#756C86", "#A94C48")
         )
     ]
     w = np.exp(-np.clip(D - D.min(-1, keepdims=True), 0, None) / 0.022)
@@ -211,7 +211,7 @@ def heart(h=0.026, mesh_=True):
     me.shade_smooth()
     a = me.color_attributes.new("c", "FLOAT_COLOR", "POINT")
     a.data.foreach_set("color", np.concatenate([np.clip(col, 0, 1), np.ones((len(v), 1))], 1).ravel())
-    m = mat("myo", "#C94F47", 0.3, 0, 0.55, sss=0.22, sr=0.07)
+    m = mat("myo", "#A34B48", 0.44, 0, 0.19, sss=0.25, sr=0.07, noise_=40)
     t = m.node_tree
     x = t.nodes.new("ShaderNodeVertexColor")
     x.layer_name = "c"
@@ -228,8 +228,8 @@ def heart(h=0.026, mesh_=True):
         P = [V(q) for q in cached(("v", tuple(map(tuple, pts)), off), lambda: [tuple(snap(q, off)) for q in P])]
         tube(P, 1, m, radii=[r0 + (r1 - r0) * i / (len(P) - 1) for i in range(len(P))], res=4)
 
-    art = mat("cor", "#D3281F" if L else "#FF4136", 0.25, 0, 0.7)
-    vn = mat("cvn", "#3E63C4" if L else "#4F83F5", 0.25, 0, 0.7)
+    art = mat("cor", "#9E3029" if L else "#B94B42", 0.36, 0, 0.25)
+    vn = mat("cvn", "#635D77" if L else "#7A718B", 0.37, 0, 0.25)
     LAD = [
         (0.34, -0.62, 0.5),
         (0.38, -0.75, 0.2),
@@ -318,3 +318,11 @@ def heart(h=0.026, mesh_=True):
         "cy",
     )
     [sph(G[i][j], 0.016, "glowC", q=1) for i in range(0, N + 1, 3) for j in range(0, Mm, 2)]
+
+
+def heart_twin(h=0.035):
+    """A separate digital silhouette from the same complete anatomical geometry."""
+    v, f = cached(("m", h), lambda: mesh(h))
+    o = pyd("heart_twin", v.tolist(), f.tolist(), film("heart_twin_skin", "#A8DCE2", "#39BED0", 0.22 if k.light else 0.15, r=0.24))
+    mesh_outline(o, 0.014, 0.013)
+    return o

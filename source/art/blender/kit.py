@@ -312,6 +312,21 @@ def sensor(p, r=0.07, halo=True):
         tube(ring(p, r * 1.9, 40), r * 0.2, "amber", cyc=True)
 
 
+def mesh_outline(ob, ratio=0.12, thickness=0.009):
+    """A separate, sparse finite-element-style surface mesh on a translucent shell."""
+    wire = ob.copy()
+    wire.data = ob.data.copy()
+    bpy.context.scene.collection.objects.link(wire)
+    wire.data.materials.clear()
+    wire.data.materials.append(M("cy"))
+    dec = wire.modifiers.new("sparse triangulation", "DECIMATE")
+    dec.ratio = ratio
+    wf = wire.modifiers.new("visible mesh", "WIREFRAME")
+    wf.thickness = thickness
+    wf.use_even_offset = True
+    return wire
+
+
 def disc(r=4, z=0, h=0.28):
     lathe([(0, z), (r - 0.12, z), (r - 0.03, z - 0.03), (r, z - 0.12), (r, z - h + 0.05), (r - 0.06, z - h), (0, z - h)], "base", n=160)
     tube(ring((0, 0, z - 0.09), r + 0.004, 200), 0.022, "rim", cyc=True)
@@ -350,7 +365,10 @@ def render(out, cam, at, lens, w, h, spp, power=1):
     c.adaptive_threshold = 0.02
     c.adaptive_min_samples = min(spp, 24)
     c.use_denoising = True
-    c.denoiser = "OPENIMAGEDENOISE"
+    try:
+        c.denoiser = "OPENIMAGEDENOISE"
+    except TypeError:
+        c.use_denoising = False  # Some CPU-only Blender distributions omit OIDN.
     c.max_bounces = 10
     c.transmission_bounces = 10
     c.transparent_max_bounces = 12

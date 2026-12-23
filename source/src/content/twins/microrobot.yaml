@@ -9,30 +9,30 @@ methods:
 papers:
 - doi: 10.3390/info13070321
   label: Medical microrobot twin
-lead: Coils steer screw-shaped robots that seat a tiny gear under a microscope.
+lead: A conceptual view of magnetic microrobots in a blood vessel, alongside a separate digital twin.
 observes:
-- A twin like this would read the coil currents and the robots’ positions from the microscope image.
+- A biomedical research twin would combine magnetic-field observations and position estimates from appropriate sensing or imaging.
 physics:
 - text: A magnetic field turns a small magnet and, where the field changes from place to place, pulls it along.
 - eq: \boldsymbol{\tau}=\mathbf{m}\times\mathbf{B},\qquad \mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})
 infers:
 - The twin would predict where each robot goes next, so that the controller can correct the field in time.
 limits:
-- This scene is a concept. The related paper simulates the twin of a different device, a magnetically levitated medical microrobot with a predictive controller.
+- This magnified vascular scene is a concept, not to scale. The related paper is a simulation study of a magnetically levitated medical microrobot with a predictive controller; it is not in-vivo validation of this illustration.
 - That paper is a design and simulation study.
 note: Research illustration. Not a medical device.
 art: microrobot
-alt: A ring of copper electromagnets around a glass chip. Two tiny screw-shaped robots carry a gear to its shaft under a microscope. Dashed cyan lines show their planned paths.
-card: Coils steer screw-shaped robots that seat a tiny gear. The related paper simulates the twin of a different device, a magnetically levitated medical microrobot.
+alt: Conceptual magnified cross-section of a blood vessel containing magnetic microrobots, beside a separate translucent cyan vascular mesh and digital microrobot representation. Not to scale.
+card: Magnetic microrobots inside a conceptual vascular environment, alongside their digital twin. The related paper simulates a magnetically levitated medical microrobot.
 pins:
-- text: Coils
-  x: 12
-  y: 30
-- text: Microscope
-  x: 68
-  y: 11
+- text: Blood vessel
+  x: 22
+  y: 25
+- text: Magnetic microrobots
+  x: 30
+  y: 72
   kind: m
-- text: Planned path
-  x: 49
-  y: 85
+- text: Transparent twin
+  x: 77
+  y: 22
   kind: t

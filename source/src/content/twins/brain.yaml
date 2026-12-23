@@ -12,7 +12,7 @@ papers:
   label: Neural networks in cognitive science
 - doi: 10.3390/computers12100189
   label: Brain-inspired memory
-lead: Electrodes record one side of the brain. A network on the other side has to explain those signals.
+lead: Electrodes observe the brain. A separate digital model represents the dynamics that might explain those signals.
 observes:
 - A twin like this would read voltages from electrodes on or near the cortex, many times a second.
 physics:
@@ -25,14 +25,14 @@ limits:
 - This is a concept. No paper listed here describes a brain twin.
 - The 2018 paper uses neural networks to analyse questionnaire data in cognitive psychology, and its answers were randomly generated for the test. The 2023 paper is about memory hardware inspired by the brain.
 art: brain
-alt: A brain split in two. Amber electrodes and leads record from the folded cortex. The other hemisphere is a clear shell holding a cyan neural network.
-card: Electrodes record one side. The twin on the other side is a network that has to explain those signals.
+alt: A complete folded brain with electrodes beside a distinct translucent cyan brain mesh representing its conceptual digital twin.
+card: Electrodes observe neural activity. A separate digital twin models the dynamics consistent with those signals.
 pins:
 - text: Electrodes
   x: 80
   y: 19
   kind: m
-- text: Twin network
-  x: 19
-  y: 13
+- text: Transparent twin
+  x: 27
+  y: 23
   kind: t

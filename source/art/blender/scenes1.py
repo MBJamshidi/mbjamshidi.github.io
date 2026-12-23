@@ -43,17 +43,23 @@ def hemi(s, q, m, shell=False):
 
 def brain(q=7):
     L = k.light
-    tis = mat("cortex", "#E9A79B" if L else "#E39A90", 0.33, 0, 0.45, sss=0.35, sr=0.12)
-    g = group((0, 0.1, 2.05), 1.36, -0.72)
+    tis = mat("cortex", "#B98279" if L else "#B07C75", 0.43, 0, 0.18, sss=0.32, sr=0.08, noise_=32)
+    g = group((0.85, -0.25, 1.76), 1.08, -0.48)
     hemi(1, q, tis)
+    hemi(-1, q, tis)
     T0 = len(bpy.data.objects)
     # right side: the twin, a clear shell with a network inside
     tw = bpy.data.objects.new("tw", None)
     bpy.context.scene.collection.objects.link(tw)
-    tw.parent = g
-    tw.location = (-0.62, -0.42, 0.1)
+    tw.parent = g.parent
+    tw.location = (-1.65, 0.70, 1.69)
+    tw.scale = (1.02,) * 3
+    tw.rotation_euler = (0, 0, -0.48)
     k.par = tw
-    hemi(-1, q - 1, film("twinshell", "#BFE9EF", "#3FBCD0", 0.3 if L else 0.2), True)
+    shell = film("twinshell", "#BFE9EF", "#3FBCD0", 0.22 if L else 0.16, r=0.24)
+    for side in (-1, 1):
+        obj = hemi(side, 5, shell, True)
+        mesh_outline(obj, 0.10, 0.009)
     pts = []
     rg = random.Random(3)
     while len(pts) < 74:
@@ -75,7 +81,7 @@ def brain(q=7):
             sph(
                 (s * 0.36, 1.12 + 0.09 * w, -0.78 + t * 0.36),
                 1,
-                tis if s > 0 else film("twinshell", "#BFE9EF", "#3FBCD0", 0.3 if L else 0.2),
+                tis,
                 (0.42 * w + 0.03, 0.40 * w + 0.03, 0.05),
                 q=3,
             )
@@ -104,8 +110,8 @@ def brain(q=7):
             "amber",
             res=2,
         )
-    k.par = k.old
-    disc(3.5)
+    k.par = g.parent
+    disc(3.8)
     o = box((2.62, -0.62, 0.16), (0.6, 1.2, 0.32), "dark", (0, 0, -0.72), 0.07)
     dash(ring((0, 0.1, 0.02), 2.5, a0=2.6, a1=4.6), 0.028)
 
@@ -263,9 +269,10 @@ def blob(p, r, m, s, amp=0.12, f=1.6, q=5):
 def tumour():
     L = k.light
     disc(4.3)
-    cm = film("cyt", "#F0A3BC", "#E37FA4", 0.42)
-    nu = mat("nucT", "#9A4FA8" if L else "#A65BC0", 0.3, 0, 0.5, sss=0.3)
-    un = mat("und", "#D77AA0" if L else "#C9628F", 0.35, 0, 0.4, sss=0.4, sr=0.2)
+    physical = group((-1.25, 0.13, 0.03), 0.68)
+    cm = film("cyt", "#B87985", "#A86879", 0.48, r=0.31)
+    nu = mat("nucT", "#86516B" if L else "#95617C", 0.44, 0, 0.18, sss=0.28, noise_=22)
+    un = mat("und", "#A96475" if L else "#9F5C71", 0.44, 0, 0.16, sss=0.36, sr=0.10, noise_=24)
     rg = random.Random(11)
     P = []
 
@@ -284,7 +291,7 @@ def tumour():
             break
     for i, (p, r) in enumerate(P):
         big = i == 0
-        blob(p, r, cm if (big or i % 3 == 0) else un, i, 0.1)
+        blob(p, r, cm if (big or i % 3 == 0) else un, i, 0.16, 2.4)
         if big or i % 3 == 0:
             blob(p + V((0.02, 0.02, 0)), r * 0.5, nu, i + 50, 0.14)
     # vessel with red cells, leaky wall
@@ -343,9 +350,15 @@ def tumour():
     for q in [(0.55, -1.75, 1.45), (1.15, -1.85, 0.95)]:
         sph(q, 0.17, film("endo", "#FFE3B0", "#FFE3B0", 0.35))
         [sph(V(q) + V((rg.gauss(0, 0.06), rg.gauss(0, 0.06), rg.gauss(0, 0.06))), 0.035, "glowA", q=2) for _ in range(6)]
-    # twin: predicted spread fronts
-    for i, x in enumerate((1.3, 2.1, 2.9)):
-        dash([(-2.55 + x * math.cos(t), -1.2 + 1.1 * x * math.sin(t), 0.03) for t in [j / 60 * 2.5 - 1.25 for j in range(61)]], 0.026)
+    # A distinct transparent, meshed copy of the same conceptual cell geometry.
+    k.par = physical.parent
+    twin = group((2.05, 0.3, 0.03), 0.68)
+    shell = film("tumour_twin", "#A8DCE2", "#39BED0", 0.19 if L else 0.13, r=0.23)
+    for i, (pos, r) in enumerate(P):
+        obj = blob(pos, r, shell, i, 0.16, 2.4, q=3)
+        mesh_outline(obj, 0.28, 0.009)
+    k.par = twin.parent
+    dash([(-0.4, -1.45, 0.08), (0.2, -1.72, 0.08), (0.85, -1.45, 0.08)], 0.014, on=0.15, off=0.10)
 
 
 def _rbc(p, rot):

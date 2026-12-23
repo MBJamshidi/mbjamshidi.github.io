@@ -1,10 +1,9 @@
 ---
 import Art from './Art.astro';
-import Key from './Key.astro';
 import map from '../data/hero-map.json';
 import { NAME } from '../lib/site';
 const alt =
-  'One landscape of land and water. In front, a human heart with its great vessels and coronary arteries; a glowing cyan mesh lifts off the left ventricle, and an amber ECG-style trace runs along the ground. Beside it a suspension bridge changes halfway across from amber steel with sensors into a cyan structural mesh. Behind them stand a brain with electrodes, a smart grid, an offshore platform and a robot arm. Above, off centre, floats a large glass model with a neural network inside. Solid amber lines carry measurements to it, dashed cyan lines carry predictions back, and an open violet band stands for human expertise.';
+  'A landscape of interconnected digital twins: a realistic heart and brain each beside a separate translucent cyan mesh, a suspension bridge transitioning from steel to a structural mesh, a smart grid, offshore platform and industrial robot. Thin monochrome dashed paths represent conceptual data movement, predictions and human guidance around the central physics model.';
 const pins = map.pins as [string, number, number, string][];
 const at = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
 ---
@@ -21,7 +20,7 @@ const at = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
       <div class="eco" id="eco">
         <Art name="hero" alt={alt} eager sizes="(max-width:899px) 100vw, 900px" />
         <svg viewBox="0 0 100 65" aria-hidden="true">
-          {map.paths.map((d, i) => <circle r=".42" class={`pu ${i % 2 ? 't' : 'm'}`} style={`offset-path:path('${d}');animation-delay:-${((i * 0.83) % 4).toFixed(2)}s`} />)}
+          {map.paths.map((d, i) => <circle r=".29" class={`pu ${i % 2 ? 't' : 'm'}`} style={`offset-path:path('${d}');animation-delay:-${((i * 0.83) % 4).toFixed(2)}s`} />)}
         </svg>
         {pins.map(([text, x, y, to]) => <a class="pin go" style={at([x, y])} href={'#' + to}>{text}</a>)}
         <span class="pin core" style={at(map.core)}>Physics AI</span>
@@ -35,7 +34,7 @@ const at = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
     </div>
   </div>
   <div class="under">
-    <Key />
+    <p class="monochrome-key">Dashed paths: measurements, predictions and expert guidance</p>
     <p>Conceptual illustration, not measured data. The heart is a concept, with no paper behind it. For the other systems, the sections below say what is published and what is still an idea.</p>
   </div>
 </section>

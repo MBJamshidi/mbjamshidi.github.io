@@ -2072,3 +2072,9 @@ html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
 .hx .lead{font-size:clamp(1.25rem,1.88vw,1.69rem);max-width:unset;margin-top:17px}
 .hx .acts .btn{font-size:clamp(.95rem,1.25vw,1.1rem)}
 @media(max-width:550px){.hx .role{font-size:1.22rem}.hx .lead{font-size:1.25rem}}
+
+/* Monochrome data connections in the opening landscape only. */
+.eco .pu,.eco .pu.t{fill:#d7dce3}
+[data-theme=light] .eco .pu,[data-theme=light] .eco .pu.t{fill:#1d2024}
+.monochrome-key{font-size:.9rem;color:var(--text);display:flex;gap:10px;align-items:center}
+.monochrome-key:before{content:"";width:32px;flex:none;border-top:2px dashed currentColor}
