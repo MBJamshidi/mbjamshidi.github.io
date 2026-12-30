@@ -7,7 +7,7 @@ await run('links', async ({ open, base }) => {
   const ids = new Map();
   const html = (f) => fs.readFileSync(path.join(DIST, f), 'utf8');
   const idsOf = (f) => ids.get(f) ?? ids.set(f, new Set([...html(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))).get(f);
-  const pages = files.filter((f) => f.endsWith('.html'));
+  const pages = files.filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)); // not Google's ownership file
   const broken = [];
   const outside = new Set();
   const used = new Set();

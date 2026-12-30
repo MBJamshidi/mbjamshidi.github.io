@@ -3,8 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Google's ownership file is not a page. It must be published exactly as it is.
 export const pages = (dir) =>
-  fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).sort();
+  fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)).sort();
 
 /** `up` is the way back to the site root, such as "../../". `index` adds index.html for use without a server. */
 export function relativise(html, up, index = false) {

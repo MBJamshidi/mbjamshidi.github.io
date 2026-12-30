@@ -98,6 +98,7 @@ assets/site.js
 code/index.html
 favicon.ico
 favicon.svg
+google9b4089267b00b4d7.html
 icon-192.png
 index.html
 licences/carlito.txt
