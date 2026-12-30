@@ -1,5 +1,6 @@
 // Measures real pixels behind text. axe cannot judge text over pictures and gradients, so this photographs each
 // text block without its text and compares the text colour with the worst background nearby.
+// Labels in the method diagrams carry their own halo in the page colour, which this cannot see, so they are left out.
 import { KINDS, ok, run } from './lib.mjs';
 
 const part = process.argv[2];
@@ -13,12 +14,13 @@ await run('contrast-' + (part ?? 'all'), async ({ open, near, browser }) => {
       const p = await open(r, { theme, viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       if (await p.$('[data-near]')) await near(p);
       await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); scrollTo(0, 0); });
+      await p.waitForTimeout(400); // the phone menu fades out after loading
       const items = await p.evaluate(() => {
         const out = [];
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let t; (t = w.nextNode()); ) {
           const e = t.parentElement;
-          if (!t.textContent.trim() || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || e.closest('.vh,script,style,noscript,.katex-mathml,.skip') || e.disabled) continue;
+          if (!t.textContent.trim() || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || e.closest('.vh,script,style,noscript,.katex-mathml,.skip,.method-label') || e.disabled) continue;
           const range = document.createRange();
           range.selectNodeContents(t);
           const b = range.getBoundingClientRect();

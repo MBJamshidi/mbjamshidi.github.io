@@ -1,4 +1,8 @@
 title: Living cell
+heading: 'Living cell digital twin'
+seo:
+  title: 'Living cell digital twin concept and nanosensors'
+  description: 'A concept for a digital twin of a living cell that infers what happens inside from what crosses the membrane, with related papers on microorganism twins and the Internet of Bio-Nano Things.'
 field: life
 order: 3
 status: related

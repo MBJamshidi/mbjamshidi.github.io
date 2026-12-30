@@ -1,7 +1,7 @@
 ---
 import Art from './Art.astro';
 import map from '../data/hero-map.json';
-import { NAME } from '../lib/site';
+import { NAME, ROLE } from '../lib/site';
 const alt =
   'A landscape of interconnected digital twins: a realistic heart and brain each beside a separate translucent cyan mesh, a suspension bridge transitioning from steel to a structural mesh, a smart grid, offshore platform and industrial robot. Thin monochrome dashed paths represent conceptual data movement, predictions and human guidance around the central physics model.';
 const pins = map.pins as [string, number, number, string][];
@@ -12,7 +12,7 @@ const at = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
   <div class="hw">
     <div class="copy">
       <h1>{NAME}</h1>
-      <p class="role">Digital Twin Tech Lead</p>
+      <p class="role">{ROLE}</p>
       <p class="lead">I build digital twins that combine physics, data and human expertise to support better decisions.</p>
       <div class="acts"><a class="btn pri" href="#twins">Explore the twins</a><a class="btn" href="#publications">Read the papers</a></div>
     </div>

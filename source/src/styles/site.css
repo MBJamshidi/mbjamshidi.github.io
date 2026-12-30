@@ -2124,3 +2124,18 @@ html:not(.js) .method-motion,html:not(.js) .method-sig{display:none}
   .profile-rail{padding:10px 20px}.pr-photo{width:72px}.pr-identity strong{font-size:.94rem}
 }
 @media print{.profile-rail{display:none!important}.site-shell{display:block!important}}
+/* The narrowest phones: smaller labels, so that two on one picture do not touch. */
+@media (max-width: 359px) {
+  .shot .pin {
+    font-size: 11px;
+    padding: 4px 5px;
+    max-width: 92px;
+    white-space: normal;
+  }
+  .shot .pin.m::before,
+  .shot .pin.t::before,
+  .shot .pin.x::before {
+    width: 9px;
+    margin-right: 4px;
+  }
+}

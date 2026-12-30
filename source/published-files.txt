@@ -1,6 +1,7 @@
 .nojekyll
 404.html
 about/index.html
+apple-touch-icon.png
 art/arm-dark-1280.webp
 art/arm-dark-720.webp
 art/arm-light-1280.webp
@@ -63,6 +64,8 @@ art/offshore-dark-1280.webp
 art/offshore-dark-720.webp
 art/offshore-light-1280.webp
 art/offshore-light-720.webp
+art/profile-behdad-400.webp
+art/profile-behdad.webp
 art/reactor-dark-1280.webp
 art/reactor-dark-720.webp
 art/reactor-light-1280.webp
@@ -93,7 +96,9 @@ assets/scenes.js
 assets/site.css
 assets/site.js
 code/index.html
+favicon.ico
 favicon.svg
+icon-192.png
 index.html
 licences/carlito.txt
 licences/katex.txt

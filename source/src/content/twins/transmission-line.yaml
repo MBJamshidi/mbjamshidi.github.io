@@ -1,5 +1,9 @@
 art: coax
 title: Transmission line
+heading: 'Transmission line digital twin'
+seo:
+  title: 'Transmission line digital twin and PINN demo'
+  description: 'A physics-informed neural network recovers the parameters of a lossy transmission line from noisy readings. Try the working demonstration, then read the paper in Computation and the open code.'
 field: energy
 order: 6
 status: published

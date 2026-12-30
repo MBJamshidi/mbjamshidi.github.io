@@ -36,6 +36,10 @@ const twins = defineCollection({
   schema: z
     .strictObject({
       title: z.string(),
+      // The main heading on the twin's own page.
+      heading: z.string(),
+      // What a search engine shows. The site name is added to the title.
+      seo: z.strictObject({ title: z.string().max(60), description: z.string().min(70).max(200) }),
       field: z.enum(Object.keys(FIELDS) as [keyof typeof FIELDS]),
       order: z.number(),
       status: z.enum(['published', 'related', 'concept']),

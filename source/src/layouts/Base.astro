@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProfileRail from '../components/ProfileRail.astro';
 import { asset } from '../lib/assets';
+import { graph } from '../lib/schema';
 import { NAME, SITE } from '../lib/site';
 
 interface Props {
@@ -20,10 +21,13 @@ interface Props {
   scene?: 'scenes' | 'line-scene';
   math?: boolean;
   noindex?: boolean;
-  /** Structured data. */
+  /** What the share picture shows. */
+  imageAlt?: string;
+  /** Extra structured data. The page, the site and the person are always described. */
+  page?: object;
   data?: object[];
 }
-const { title, description, path, section, image = 'home', script = 'site', scene, math = false, noindex = false, data = [] } = Astro.props;
+const { title, description, path, section, image = 'home', script = 'site', scene, math = false, noindex = false, imageAlt, page, data = [] } = Astro.props;
 const url = SITE + path;
 const picture = `${SITE}/og/${image}.jpg`;
 ---
@@ -36,8 +40,9 @@ const picture = `${SITE}/og/${image}.jpg`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFFFFF" />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-    <meta property="og:type" content="website" />
+    {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="max-image-preview:large" /><link rel="canonical" href={url} /></>}
+    <meta property="og:type" content={path === '/about/' ? 'profile' : 'website'} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -45,8 +50,12 @@ const picture = `${SITE}/og/${image}.jpg`;
     <meta property="og:image" content={picture} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt ?? title} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       try {
         document.documentElement.dataset.theme = localStorage.getItem('page-theme') === 'dark' ? 'dark' : 'light';
@@ -54,7 +63,7 @@ const picture = `${SITE}/og/${image}.jpg`;
     </script>
     {math && <link rel="stylesheet" href={asset('katex.css')} />}
     <link rel="stylesheet" href={asset('site.css')} />
-    {data.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...d }).replace(/</g, '\\u003c')} />)}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph({ title, description, path, picture, page, data })).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -1,4 +1,8 @@
 title: Electric drives
+heading: 'Electric drive digital twin'
+seo:
+  title: 'Induction motor digital twin without a speed sensor'
+  description: 'An extended Kalman filter estimates the speed of an induction motor from inverter voltages and currents, compared with measurements on a 4 kW motor. Published in Sensors.'
 field: robots
 order: 9
 status: published

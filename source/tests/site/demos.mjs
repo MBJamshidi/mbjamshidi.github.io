@@ -28,7 +28,7 @@ await run('demos-' + (part ?? 'all'), async ({ open, near }) => {
     }
     const p = await open('/');
     await p.click('#theme');
-    await p.click('#nav >> text=About');
+    await p.click('.pr-nav >> text=About');
     ok('Theme choice follows to other pages', (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark' && (await p.getAttribute('#theme', 'aria-label')) === 'Switch to light theme');
     await p.reload();
     ok('Theme choice survives a reload', (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark');

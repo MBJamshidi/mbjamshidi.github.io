@@ -1,4 +1,8 @@
 title: Bio-nano bioprocess
+heading: 'Bio-nano bioprocess digital twin'
+seo:
+  title: 'Bioprocess digital twin with physics-informed AI'
+  description: 'Physics-informed neural networks that respect the Monod equations forecast bacterial growth from sparse nanosensor readings. Published in the IEEE Internet of Things Journal and at IEEE WCNC.'
 field: life
 order: 4
 status: published

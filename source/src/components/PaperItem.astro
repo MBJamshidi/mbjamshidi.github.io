@@ -1,13 +1,15 @@
 ---
 import { bibtex, details } from '../lib/bibtex';
 import type { Paper } from '../lib/publications';
-import { doiUrl, ext, TYPES } from '../lib/site';
+import { doiUrl, ext, paperUrl, TYPES } from '../lib/site';
 interface Props {
   paper: Paper;
   /** short: home page. plain: inside a twin page. full: publications page. */
   variant?: 'short' | 'plain' | 'full';
+  /** Twin pages that use this paper. */
+  twins?: { href: string; label: string }[] | undefined;
 }
-const { paper: p, variant = 'short' } = Astro.props;
+const { paper: p, variant = 'short', twins = [] } = Astro.props;
 const full = variant === 'full';
 const names = p.authors.map((a) => ({ name: [a.given, a.family].filter(Boolean).join(' '), self: a.self }));
 const more = details(p);
@@ -28,6 +30,8 @@ const text = [p.title, ...names.map((n) => n.name), p.venue, p.series, ...p.topi
   <div class="links">
     <a href={doiUrl(p.doi)} {...ext}>Read paper<span class="vh">: {p.title}</span></a>
     {p.code && <a href={p.code} {...ext}>Code<span class="vh">: {p.title}</span></a>}
+    {twins.map((t) => <a href={t.href}>{t.label}</a>)}
+    {variant === 'plain' && <a href={paperUrl(p.key)}>Publication entry<span class="vh">: {p.title}</span></a>}
     <button class="lk" data-bib={`bib-${p.key}`}>Copy BibTeX<span class="vh">: {p.title}</span></button>
   </div>
   {!full && <pre id={`bib-${p.key}`} hidden>{bibtex(p)}</pre>}

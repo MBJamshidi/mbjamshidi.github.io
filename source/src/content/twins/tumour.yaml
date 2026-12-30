@@ -1,4 +1,8 @@
 title: Tumour and drug carrier
+heading: 'Tumour and drug carrier digital twin'
+seo:
+  title: 'Breast tumour digital twin for folate drug carriers'
+  description: 'A physics-informed digital twin of how a folate-targeted polymer carrier enters, stays in and leaves a breast tumour, trained on eight time points from mice. Published in ACS Omega.'
 field: life
 order: 1
 status: published

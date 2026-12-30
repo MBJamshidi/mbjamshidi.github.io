@@ -45,6 +45,31 @@ await run('links', async ({ open, base }) => {
   const bad = [];
   for (const f of pages) for (const m of html(f).matchAll(/ld\+json">(.+?)<\/script>/gs)) try { JSON.parse(m[1]); } catch { bad.push(f); }
   ok('Structured data parses', !bad.length, bad.join());
+  const ld = (f) => JSON.parse(html(f).match(/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+  const words = (f) => html(f).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const wrong = [];
+  for (const f of pages.filter((f) => f !== '404.html')) {
+    const g = ld(f);
+    const [site, person, page] = g;
+    const url = 'https://mbjamshidi.github.io/' + f.replace('index.html', '');
+    if (site['@type'] !== 'WebSite' || person['@type'] !== 'Person' || site.about['@id'] !== person['@id'] || page.url !== url) wrong.push(f + ' site, person or page');
+    if (!words(f).includes(person.name) || !words(f).includes(person.jobTitle) || !person.sameAs.every((u) => html(f).replace(/&#38;|&amp;/g, '&').includes(`href="${u}"`))) wrong.push(f + ' person not visible');
+    const trail = g.find((x) => x['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
+    const crumb = html(f).match(/class="crumb"[^>]*>(.*?)<\/p>/s)?.[1].replace(/<[^>]+>/g, '') ?? '';
+    if (Boolean(crumb) !== trail.length > 0 || !trail.every((c) => crumb.includes(c.name))) wrong.push(f + ' breadcrumb');
+    const cited = page.citation ?? page.mainEntity?.itemListElement?.map((i) => i.item).filter(Boolean) ?? [];
+    for (const a of cited) if (!html(f).includes(`href="${a.url}"`) || !a.author.every((x) => words(f).includes(x.name))) wrong.push(`${f} ${a.url}`);
+  }
+  ok('Structured data repeats only what the page shows', !wrong.length, wrong.join('; '));
+  const about = ld('about/index.html');
+  ok('About is a ProfilePage whose main entity is the person, with every name written on the page', about[2]['@type'] === 'ProfilePage' && about[2].mainEntity['@id'] === about[1]['@id'] && about[1].alternateName.every((n) => words('about/index.html').includes(n)));
+  ok('The publication list describes all 75 papers', ld('publications/index.html')[2].mainEntity.itemListElement.length === 75);
+  const vague = meta.filter((m) => m.f !== '404.html' && (!/Mohammad Behdad Jamshidi/.test(m.title) || m.title.length > 90 || m.desc.length < 70 || m.desc.length > 200));
+  ok('Titles name the researcher, descriptions are 70 to 200 characters', !vague.length, vague.map((m) => m.f).join());
+  const empty = files.filter((f) => f !== '.nojekyll' && !fs.statSync(path.join(DIST, f)).isDirectory() && !fs.statSync(path.join(DIST, f)).size);
+  ok('No empty files, and every page has its icons', !empty.length && pages.every((f) => ['favicon.ico', 'favicon.svg', 'icon-192.png', 'apple-touch-icon.png'].every((i) => html(f).includes(i) && files.includes(i))), empty.join());
+  const dates = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/g)].map((m) => m[1]);
+  ok('Every sitemap entry has a date that is not in the future', dates.length === ROUTES.length && dates.every((d) => new Date(d) <= new Date()));
   const map = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/mbjamshidi\.github\.io([^<]+)/g)].map((m) => m[1]).sort();
   ok('Sitemap lists every page', map.join() === ROUTES.join(), map.length);
 
@@ -73,12 +98,12 @@ await run('links', async ({ open, base }) => {
   const p = await open('/twins/heart');
   ok('Address without the last slash redirects', new URL(p.url()).pathname === '/twins/heart/');
   // Walk the site as a visitor would.
-  await p.click('#nav >> text=Publications');
-  await p.click('#nav >> text=Code');
+  await p.click('.pr-nav >> text=Publications');
+  await p.click('.pr-nav >> text=Code');
   await p.click('text=Twin page >> nth=0');
   await p.click('.pager a:last-child');
   await p.click('.crumb a:first-child');
-  await p.click('#nav >> text=About');
-  await p.click('#nav >> text=Contact');
+  await p.click('.pr-nav >> text=About');
+  await p.click('.pr-nav >> text=Contact');
   ok('Menus, breadcrumbs, pager and contact link work by clicking', p.url() === base + '/#contact' && !p.errors.length, p.url().replace(base, ''));
 });

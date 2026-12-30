@@ -1,4 +1,9 @@
 export const NAME = 'Mohammad (Behdad) Jamshidi';
+/** The same name without brackets, as printed on many of the papers. Used in page titles. */
+export const PLAIN_NAME = 'Mohammad Behdad Jamshidi';
+/** Other forms of the name. Each one is also written out on the About page. */
+export const ALIASES = [PLAIN_NAME, 'Behdad Jamshidi'];
+export const ROLE = 'Digital Twin Tech Lead';
 export const SITE = 'https://mbjamshidi.github.io';
 
 export const LINKS = {
@@ -10,6 +15,16 @@ export const LINKS = {
   huggingface: 'https://huggingface.co/MBJamshidi',
   thesis: 'https://hdl.handle.net/10453/194714',
 } as const;
+
+/** His own profile pages, as listed in the footer and in the structured data. */
+export const PROFILES = [
+  [LINKS.scholar, 'Google Scholar'],
+  [LINKS.orcid, 'ORCID'],
+  [LINKS.ieee, 'IEEE Xplore'],
+  [LINKS.linkedin, 'LinkedIn'],
+  [LINKS.github, 'GitHub'],
+  [LINKS.huggingface, 'Hugging Face'],
+] as const;
 
 /** When the DOIs, the citation count and the licences were last checked. Shown on the pages. */
 export const CHECKED = 'December 2026';

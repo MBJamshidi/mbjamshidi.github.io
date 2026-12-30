@@ -11,13 +11,13 @@ await run('layout', async ({ open }) => {
       const m = await p.evaluate(() => {
         const shown = (e) => e.offsetParent && getComputedStyle(e).visibility === 'visible' && !e.closest('[hidden]');
         const cw = document.documentElement.clientWidth;
-        const small = [...document.querySelectorAll('button,input,select,summary,.links a,nav a,footer a,.btn,.chip')].filter((e) => shown(e) && e.getBoundingClientRect().height < 43.5);
+        const small = [...document.querySelectorAll('button,input,select,summary,.links a,nav a,footer a,.btn,.chip')].filter((e) => shown(e) && e.getBoundingClientRect().height < (e.closest('.pr-content') ? 24 : 43.5)); // the rail is a dense desktop menu
         const cut = [...document.querySelectorAll('h1,h2,h3,h4,p,dt,dd,label,.btn,.chip,.st,summary')].filter((e) => shown(e) && !e.closest('.vh,.hx .eco,pre') && !e.classList.contains('vh') && (e.getBoundingClientRect().right > cw + 1 || e.getBoundingClientRect().left < -1));
         return { over: document.documentElement.scrollWidth - cw, small: small.map((e) => e.id || e.textContent.trim().slice(0, 24)), cut: cut.map((e) => e.textContent.trim().slice(0, 30)) };
       });
       if (m.over > 0 || m.small.length || m.cut.length) bad.push(`${r} ${JSON.stringify(m)}`);
       await p.context().close();
     }
-    ok(`${width}x${height}${zoom && ` (${zoom})`}: no sideways scroll, nothing cut off, targets at least 44 px`, !bad.length, bad.join('; ') || KINDS.length + ' pages');
+    ok(`${width}x${height}${zoom && ` (${zoom})`}: no sideways scroll, nothing cut off, targets at least 44 px, 24 px in the rail`, !bad.length, bad.join('; ') || KINDS.length + ' pages');
   }
 });

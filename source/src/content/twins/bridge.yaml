@@ -1,4 +1,8 @@
 title: Bridge
+heading: 'Bridge digital twin'
+seo:
+  title: 'Bridge digital twin: interactive damage demo'
+  description: 'An interactive bridge digital twin. Reduce the stiffness with a slider and the model finds the damage from three deflection readings, using beam physics. A demonstration, not a structural assessment.'
 field: sea
 order: 12
 status: concept

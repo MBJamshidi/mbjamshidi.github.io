@@ -10,7 +10,7 @@ import Pins from '../../components/Pins.astro';
 import Status from '../../components/Status.astro';
 import { paperFinder } from '../../lib/publications';
 import { article, crumbs } from '../../lib/schema';
-import { ext, FIELDS, METHODS, NAME, runs } from '../../lib/site';
+import { ext, FIELDS, METHODS, PLAIN_NAME, runs } from '../../lib/site';
 
 export async function getStaticPaths() {
   const order = Object.keys(FIELDS);
@@ -32,21 +32,23 @@ const path = `/twins/${twin.id}/`;
 ---
 
 <Base
-  title={`${t.title} twin | ${NAME}`}
-  description={t.lead}
+  title={`${t.seo.title} | ${PLAIN_NAME}`}
+  description={t.seo.description}
+  imageAlt={t.alt}
   path={path}
   section="twins"
   image={twin.id}
   script={script}
   scene={scene}
   math
-  data={[crumbs([['Home', '/'], ['Twins', '/twins/'], [t.title, path]]), ...(t.status === 'published' ? papers.map(article) : [])]}
+  page={papers.length ? { citation: papers.map(article) } : {}}
+  data={[crumbs([['Home', '/'], ['Digital twins', '/twins/'], [t.title, path]], path)]}
 >
   <div class="wrap thead">
-    <p class="crumb"><a href="/twins/">Twins</a> / <a href={`/twins/?field=${t.field}`}>{FIELDS[t.field].title}</a> / {t.title}</p>
+    <p class="crumb"><a href="/">Home</a> / <a href="/twins/">Digital twins</a> / <a href={`/twins/?field=${t.field}`}>{FIELDS[t.field].title}</a> / {t.title}</p>
     <div>
       <p class="sts"><Status status={t.status} runs={runs(t)} /></p>
-      <h1>{t.title}</h1>
+      <h1>{t.heading}</h1>
     </div>
     <div class="leadbox">
       <p class="lead">{t.lead}</p>

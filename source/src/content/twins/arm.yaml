@@ -1,4 +1,8 @@
 title: Industrial manipulation
+heading: 'Industrial manipulation digital twin'
+seo:
+  title: 'Industrial robot arm digital twin concept'
+  description: 'A concept for a digital twin of a robot arm that handles hot steel with a magnetic holder, linked to papers on a forging holder twin and on robots that workers can correct.'
 field: robots
 order: 8
 status: related

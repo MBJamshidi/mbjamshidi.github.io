@@ -2,8 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TwinCard from '../../components/TwinCard.astro';
-import { crumbs } from '../../lib/schema';
-import { FIELDS, NAME, STATUS } from '../../lib/site';
+import { SITE, FIELDS, PLAIN_NAME, STATUS } from '../../lib/site';
 
 const twins = (await getCollection('twins')).sort((a, b) => a.data.order - b.data.order);
 // Keep each field together.
@@ -16,15 +15,15 @@ const filters = [
 ---
 
 <Base
-  title={`Twins | ${NAME}`}
-  description="Digital twins of living systems, energy, machines and structures. Each page says what is measured, which physics applies, and whether it is published or still a concept."
+  title={`Digital twins in medicine, energy and robotics | ${PLAIN_NAME}`}
+  description={`${twins.length} digital twins of tumours, cells, power lines, motors, robots and structures by Mohammad (Behdad) Jamshidi. Each page gives the physics, the related papers and the limits.`}
   path="/twins/"
   section="twins"
   image="twins"
-  data={[crumbs([['Home', '/'], ['Twins', '/twins/']])]}
+  page={{ '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList', numberOfItems: twins.length, itemListElement: twins.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.data.heading, url: `${SITE}/twins/${t.id}/` })) } }}
 >
   <div class="wrap phead">
-    <h1>Twins</h1>
+    <h1>Digital twins</h1>
     <p class="lead">Every system on this site, with what a twin would measure, the physics it obeys and how much of it is published.</p>
   </div>
   <section class="plist">

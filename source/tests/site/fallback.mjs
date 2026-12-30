@@ -30,7 +30,7 @@ await run('fallback', async ({ open, near, browser }) => {
     p = await open(r, { javaScriptEnabled: false, viewport: { width, height: 844 } });
     const dead = await p.$$eval('button,select,input', (l) => l.filter((e) => e.checkVisibility({ visibilityProperty: true })).map((e) => e.id || e.className));
     const fit = await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-    if (!(await p.isVisible('h1')) || !(await p.isVisible('#nav a')) || dead.length || !fit) bad.push(`${r} ${width} ${dead} fit:${fit}`);
+    if (!(await p.isVisible('h1')) || !(await p.isVisible(width >= 1280 ? '.pr-nav a' : '#nav a')) || dead.length || !fit) bad.push(`${r} ${width} ${dead} fit:${fit}`);
     await p.context().close();
   }
   ok('No JavaScript: pages read, menus work, no dead controls', !bad.length, bad.join('; '));

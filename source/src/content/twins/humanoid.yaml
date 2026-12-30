@@ -1,4 +1,8 @@
 title: Humanoid robot
+heading: 'Humanoid robot digital twin'
+seo:
+  title: 'Humanoid robot digital twin concept'
+  description: 'A concept for a humanoid robot digital twin that predicts balance, plans the next footstep and learns how far to trust a person’s guidance. No paper on this site covers it yet.'
 field: robots
 order: 10
 status: concept

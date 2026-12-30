@@ -42,7 +42,15 @@ Each twin is one file in `src/content/twins/`, and the file name becomes the add
 | `related` | Concept scene, related papers | Needs a paper on part of it or something close |
 | `concept` | Concept | Must have no paper |
 
-A new twin also needs pictures: `public/art/{art}-{dark,light}-{720,1280}.webp`. Run `python art/og.py` for its share picture.
+`heading` is the large title on the page. `seo` holds the title and description that search engines show; keep both true and different from every other page. Add the page and today's date to `src/data/updated.yaml`.
+
+A new twin also needs pictures: `public/art/{art}-{dark,light}-{720,1280}.webp`. Run `python art/squeeze.py` on them to make them lighter, and `python art/og.py` for its share picture.
+
+## Search engines
+
+- `src/data/updated.yaml` has the day each page last really changed. It feeds `sitemap.xml`. Change a date only when that page changed.
+- `src/lib/schema.ts` writes the structured data. Say nothing there that the page does not show. The `links` tests check this.
+- Names, role and profile links are at the top of `src/lib/site.ts`.
 
 ## Where things are
 

@@ -1,4 +1,8 @@
 title: Heart
+heading: 'Heart digital twin'
+seo:
+  title: 'Heart digital twin concept'
+  description: 'A concept for a heart digital twin that would work backwards from voltages on the skin to the electrical wave in the muscle. Illustration only, with no cardiac paper behind it.'
 field: life
 order: 13
 status: concept

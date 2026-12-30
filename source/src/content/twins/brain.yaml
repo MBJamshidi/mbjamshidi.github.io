@@ -1,4 +1,8 @@
 title: Brain
+heading: 'Brain digital twin'
+seo:
+  title: 'Brain digital twin concept'
+  description: 'A concept for a brain digital twin: a model that looks for the hidden neural activity behind electrode recordings. With the related papers and a plain statement of what is not yet published.'
 field: life
 order: 2
 status: related

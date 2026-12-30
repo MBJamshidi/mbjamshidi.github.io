@@ -63,7 +63,7 @@ await run('catalogue', async ({ open, base }) => {
   await p.click('#twin-none button');
   ok('Show all restores every twin', (await cards()) === 13);
   p = await open('/twins/heart/');
-  await p.click('.crumb a:nth-child(2)');
+  await p.click('.crumb a:nth-child(3)');
   ok('Breadcrumb opens the filtered catalogue', (await cards()) === 5 && p.url().endsWith('?field=life'));
   await p.click('.tc:not([hidden]) >> nth=2');
   ok('The whole card is a link', /\/twins\/cell\/$/.test(p.url()), p.url().replace(base, ''));

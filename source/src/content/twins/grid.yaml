@@ -1,4 +1,8 @@
 title: Smart grid
+heading: 'Smart grid digital twin'
+seo:
+  title: 'Smart grid digital twin concept'
+  description: 'A concept for a smart grid digital twin that balances solar, wind, storage and demand, with related papers on battery heating, electricity prices and radio parts for connected sensors.'
 field: energy
 order: 5
 status: related

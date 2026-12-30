@@ -4,8 +4,7 @@ import { getCollection } from 'astro:content';
 import { parse } from 'yaml';
 import Base from '../../layouts/Base.astro';
 import PaperLink from '../../components/PaperLink.astro';
-import { crumbs } from '../../lib/schema';
-import { CHECKED, ext, LINKS, NAME } from '../../lib/site';
+import { CHECKED, ext, LINKS, PLAIN_NAME } from '../../lib/site';
 
 const projects = (await getCollection('projects')).map((p) => p.data).sort((a, b) => a.order - b.order);
 const teaching = parse(readFileSync('src/data/teaching.yaml', 'utf8')) as [string, string][];
@@ -19,12 +18,12 @@ const groups = [
 ---
 
 <Base
-  title={`Code and data | ${NAME}`}
-  description="Public research code, demonstrations and data by Mohammad (Behdad) Jamshidi, with the licence stated in each repository."
+  title={`Research code, digital twin demos and data | ${PLAIN_NAME}`}
+  description="Open research code by Mohammad (Behdad) Jamshidi for physics-informed and human-informed neural networks and digital twins, plus demonstrations, data and Python notebooks."
   path="/code/"
   section="code"
   image="code"
-  data={[crumbs([['Home', '/'], ['Code', '/code/']])]}
+  page={{ '@type': 'CollectionPage', hasPart: projects.filter((p) => p.kind !== 'dataset' && p.repo.startsWith(LINKS.github)).map((p) => ({ '@type': 'SoftwareSourceCode', name: p.title, description: p.description, codeRepository: p.repo, ...(p.language && { programmingLanguage: p.language }) })) }}
 >
   <div class="wrap phead">
     <h1>Code and data</h1>

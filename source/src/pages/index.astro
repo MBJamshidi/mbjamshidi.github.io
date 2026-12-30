@@ -9,8 +9,7 @@ import PaperItem from '../components/PaperItem.astro';
 import Teachers from '../components/Teachers.astro';
 import TwinCard from '../components/TwinCard.astro';
 import { allPapers } from '../lib/publications';
-import { person, website } from '../lib/schema';
-import { CHECKED, ext, FIELDS, LINKS, NAME } from '../lib/site';
+import { CHECKED, ext, FIELDS, LINKS, NAME, PLAIN_NAME } from '../lib/site';
 
 const papers = await allPapers();
 const featured = papers.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!);
@@ -19,13 +18,12 @@ const fields = Object.entries(FIELDS);
 ---
 
 <Base
-  title={`${NAME} | Digital Twins and Physics-Informed AI`}
-  description="Digital twins that combine physics, data and human expertise. Research, publications and working demonstrations."
+  title={`${PLAIN_NAME} | Digital Twins and Physics-Informed AI`}
+  description={`${NAME} builds digital twins that combine physics, data and human expertise. ${papers.length} publications, open research code and working demonstrations.`}
   path="/"
   script="home"
   scene="scenes"
   math
-  data={[person, website]}
 >
   <Hero />
   <section id="method" class="band">
