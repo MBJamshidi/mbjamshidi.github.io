@@ -29,14 +29,14 @@ limits:
 - This is a concept. No paper listed here describes a brain twin.
 - The 2018 paper uses neural networks to analyse questionnaire data in cognitive psychology, and its answers were randomly generated for the test. The 2023 paper is about memory hardware inspired by the brain.
 art: brain
-alt: A complete folded brain with electrodes beside a distinct translucent cyan brain mesh representing its conceptual digital twin.
+alt: A lateral view of a folded brain with a thin cortical electrode grid and a separate translucent cyan anatomical digital twin.
 card: Electrodes observe neural activity. A separate digital twin models the dynamics consistent with those signals.
 pins:
 - text: Electrodes
-  x: 80
-  y: 19
+  x: 76
+  y: 22
   kind: m
 - text: Transparent twin
-  x: 27
+  x: 25
   y: 23
   kind: t
